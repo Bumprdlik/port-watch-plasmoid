@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Bumprdlik" }],
+        "Category": "System Information",
+        "Description": "Shows which ports of this computer are reachable from the network, including Docker ports that bypass ufw",
+        "Icon": "security-high",
+        "Id": "io.github.bumprdlik.portwatch",
+        "License": "GPL-2.0+",
+        "Name": "Port Watch",
+        "Version": "0.1"
+    },
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}
