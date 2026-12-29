@@ -226,8 +226,15 @@ PlasmoidItem {
     compactRepresentation: MouseArea {
         id: compact
         readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
-        Layout.minimumWidth: vertical ? -1 : height
-        Layout.minimumHeight: vertical ? width : -1
+        readonly property bool inTray: Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentDrawsPlasmoidHeading
+        // In a panel only as long as the icon, however thick the panel is; the tray sets its own size
+        readonly property int length: inTray ? -1 : Kirigami.Units.iconSizes.smallMedium + 2 * Kirigami.Units.smallSpacing
+        Layout.minimumWidth: vertical ? -1 : length
+        Layout.preferredWidth: Layout.minimumWidth
+        Layout.maximumWidth: vertical || inTray ? Infinity : length
+        Layout.minimumHeight: vertical ? length : -1
+        Layout.preferredHeight: Layout.minimumHeight
+        Layout.maximumHeight: vertical && !inTray ? length : Infinity
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
         property bool wasExpanded: false
         onPressed: wasExpanded = root.expanded
@@ -239,7 +246,7 @@ PlasmoidItem {
         Kirigami.Icon {
             id: shield
             anchors.centerIn: parent
-            width: Math.min(parent.width, parent.height, Kirigami.Units.iconSizes.medium)
+            width: Math.min(parent.width, parent.height, compact.inTray ? Infinity : Kirigami.Units.iconSizes.smallMedium)
             height: width
             source: root.stateIcon
             opacity: root.unsure ? 0.4 : 1

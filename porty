@@ -196,6 +196,11 @@ def in_net(addr, net):
     return ipaddress.ip_address(addr) in ipaddress.ip_network(net, strict=False)
 
 
+def iface_in(iface, spec):
+    """Rozhrani podle iptables: None = vsechna, 'ppp+' = vse, co zacina ppp."""
+    return spec is None or spec == iface or (spec.endswith("+") and iface.startswith(spec[:-1]))
+
+
 def port_in(port, spec):
     if spec == "any":
         return True
@@ -321,8 +326,8 @@ def fix_docker(proto, cport, ifaces, rules):
     for r in rules:             # vlastni sluzba se seznamem portu: staci pridat port
         loop, path = r.get("smycka", ""), r.get("soubor", "")
         if (re.fullmatch(r"for \w+ in [\d ]+;", loop) and re.fullmatch(r"[\w./@-]+", path)
-                and r["proto"] == proto and r["iface"] in (None, *ifaces)
-                and all(any(x.get("smycka") == loop and x.get("soubor") == path and x["iface"] in (None, i)
+                and r["proto"] == proto
+                and all(any(x.get("smycka") == loop and x.get("soubor") == path and iface_in(i, x["iface"])
                             for x in rules) for i in ifaces)):
             new = f"{loop[:-1].rstrip()} {cport};"
             return (f"sudo sed -i 's/{loop}/{new}/g' {path} && sudo systemctl daemon-reload"
@@ -440,7 +445,7 @@ def collect(live):
         for iface in on:
             if via_docker and (d is None or d["nat"]):
                 hit = next((r for r in rules if r["fam"] in (None, fam)
-                            and r["iface"] in (None, iface) and r["proto"] in (None, proto)
+                            and iface_in(iface, r["iface"]) and r["proto"] in (None, proto)
                             and port_in(res["cport"], r["ports"])), None)
                 if hit:
                     verdicts.append((False, duvod("docker_rule", source=hit["zdroj"]), True))
