@@ -223,6 +223,9 @@ def parse_docker_user(text, source):
                 s = re.sub(r"\$\{?%s\b\}?" % v, val, s)
             w = s.split()
             rule = {"fam": None, "iface": None, "proto": None, "ports": "any", "zdroj": source}
+            loop = next((v for v in names if re.search(r"--dport \$\{?%s\b" % v, whole)), None)
+            if loop:
+                rule["smycka"] = re.search(r"for %s in [^;]+;" % loop, text).group(0)
             if w and w[0].endswith("ip6tables"):
                 rule["fam"] = 6
             elif w and w[0].endswith("iptables"):
@@ -272,7 +275,7 @@ def docker_user_rules(live):
             continue
         start = "\n".join(l for l in text.splitlines() if l.startswith("ExecStart"))
         got, unk = parse_docker_user(start, os.path.basename(path).removesuffix(".service"))
-        rules += got
+        rules += [dict(x, soubor=path) for x in got]
         unknown += unk
     for fam, path in ((4, "/etc/ufw/after.rules"), (6, "/etc/ufw/after6.rules")):
         text = "\n".join(l for l in (read(path) or "").splitlines() if not l.startswith("#"))
@@ -309,6 +312,47 @@ def docker_ports():
                     # bez IPv6 v siti kontejneru jde IPv6 pres docker-proxy, tedy pres ufw
                     "nat": fam == 4 or has6}
     return out
+
+
+# --- navod na opravu ------------------------------------------------------------
+
+def fix_docker(proto, cport, ifaces, rules):
+    """Prikaz, ktery port z Dockeru zablokuje; musi fungovat v bashi i ve fishi."""
+    for r in rules:             # vlastni sluzba se seznamem portu: staci pridat port
+        loop, path = r.get("smycka", ""), r.get("soubor", "")
+        if (re.fullmatch(r"for \w+ in [\d ]+;", loop) and re.fullmatch(r"[\w./@-]+", path)
+                and r["proto"] == proto and r["iface"] in (None, *ifaces)
+                and all(any(x.get("smycka") == loop and x.get("soubor") == path and x["iface"] in (None, i)
+                            for x in rules) for i in ifaces)):
+            new = f"{loop[:-1].rstrip()} {cport};"
+            return (f"sudo sed -i 's/{loop}/{new}/g' {path} && sudo systemctl daemon-reload"
+                    f" && sudo systemctl restart {os.path.basename(path)}")
+    if not all(re.fullmatch(r"[\w.-]+", i) for i in ifaces):
+        return ""
+    name = f"block-docker-{cport}-{proto}-{'-'.join(ifaces)}.service"
+    unit = ["[Unit]", f"Description=Block external access to Docker port {cport}/{proto}",
+            "After=docker.service", "Requires=docker.service", "PartOf=docker.service",
+            "[Service]", "Type=oneshot", "RemainAfterExit=yes"]
+    for when, op in (("ExecStart", "-I"), ("ExecStop", "-D")):
+        unit += [f"{when}=-{tool} {op} DOCKER-USER -i {i} -p {proto} --dport {cport} -j DROP"
+                 for i in ifaces for tool in ("iptables", "ip6tables")]
+    unit += ["[Install]", "WantedBy=docker.service"]
+    lines = " ".join(f"'{u}'" for u in unit)
+    return (f"printf '%s\\n' {lines} | sudo tee /etc/systemd/system/{name}"
+            f" && sudo systemctl daemon-reload && sudo systemctl enable --now {name}")
+
+
+def fix(it, rules):
+    """{"prikaz": ..., "compose": ...}; prazdny prikaz = zadny bezpecny navod."""
+    kod, param = it["duvod"]["kod"], it["duvod"]["param"]
+    if kod == "docker_open":
+        return {"prikaz": fix_docker(it["proto"], it["cport"], param["ifaces"], rules),
+                "compose": f"127.0.0.1:{it['port']}:{it['cport']}" + ("/udp" if it["proto"] == "udp" else "")}
+    cmd = {"ufw_off": "sudo ufw enable",
+           "ufw_no_v6": "sudo sed -i 's/^IPV6=.*/IPV6=yes/' /etc/default/ufw && sudo ufw reload",
+           "ufw_allow": f"sudo ufw prepend deny {it['port']}/{it['proto']}",
+           "ufw_default_allow": f"sudo ufw prepend deny {it['port']}/{it['proto']}"}.get(kod, "")
+    return {"prikaz": cmd, "compose": ""}
 
 
 # --- naslouchajici porty -----------------------------------------------------
@@ -383,7 +427,7 @@ def collect(live):
         via_docker = d is not None or "docker.service" in extra
         who = d["name"] if d else owner(extra)
         res = {"proto": proto, "port": port, "kdo": who, "ip": fam,
-               "docker": via_docker, "dynamicky": lo <= port <= hi and not via_docker}
+               "cport": d["cport"] if d else port, "docker": via_docker, "dynamicky": lo <= port <= hi and not via_docker}
         if addr and ipaddress.ip_address(addr).is_loopback:
             return dict(res, stav="mistni", duvod=duvod("loopback"), zamerne=True)
         ip = ipaddress.ip_address(addr) if addr else None
@@ -392,17 +436,20 @@ def collect(live):
         on = on or list(ifaces)
         if not on:
             return dict(res, stav="mistni", duvod=duvod("no_network"), zamerne=True)
-        verdicts = []
+        verdicts, bare = [], []        # bare = rozhrani, kde Docker nic neblokuje
         for iface in on:
             if via_docker and (d is None or d["nat"]):
-                cport = d["cport"] if d else port
                 hit = next((r for r in rules if r["fam"] in (None, fam)
                             and r["iface"] in (None, iface) and r["proto"] in (None, proto)
-                            and port_in(cport, r["ports"])), None)
-                verdicts.append((False, duvod("docker_rule", source=hit["zdroj"]), True) if hit else
-                                (True, duvod("docker_open", iface=iface), False))
+                            and port_in(res["cport"], r["ports"])), None)
+                if hit:
+                    verdicts.append((False, duvod("docker_rule", source=hit["zdroj"]), True))
+                else:
+                    bare.append(iface)
             else:
                 verdicts.append(ufw.check(proto, port, fam, iface, addr))
+        if bare:
+            verdicts.append((True, duvod("docker_open", iface=", ".join(bare), ifaces=bare), False))
         # nejhorsi rozhrani rozhoduje: viditelne a nezamerne > viditelne > blokovane
         vis, why, meant = max(verdicts, key=lambda v: (v[0], not v[2]))
         return dict(res, stav="sit" if vis else "blok", duvod=why, zamerne=meant)
@@ -428,6 +475,7 @@ def collect(live):
             old["ip"].append(it["ip"])
     for it in merged.values():
         it["id"] = ident(it)
+        it["oprava"] = fix(it, rules) if it["stav"] == "sit" else {"prikaz": "", "compose": ""}
     return list(merged.values()), ifaces, ufw.active, warnings
 
 

@@ -9,7 +9,8 @@ ufw is not reported, and a Docker port that bypasses ufw is.
 - **Red**: ufw is off
 
 Click for details, middle click to check now. *Mark as known* stops reporting one item,
-*Watch again* takes it back. A port that needs attention is announced once.
+*Watch again* takes it back.
+*How to fix* shows a command that blocks the port on this computer and copies it; the widget itself changes nothing. A port that needs attention is announced once.
 
 ## How it works
 

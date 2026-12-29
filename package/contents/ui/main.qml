@@ -118,17 +118,22 @@ PlasmoidItem {
             return
         }
         const bad = d.porty.filter(it => it.resit)
-        attention = bad.map(it => ({
+        const list = bad.map(it => ({
             id: it.id, url: webUrl(it),
             title: it.port + " " + it.proto + " · " + it.kdo,
-            detail: it.zamerne ? i18n("new, %1", reason(it.duvod)) : reason(it.duvod)
+            detail: it.zamerne ? i18n("new, %1", reason(it.duvod)) : reason(it.duvod),
+            command: it.oprava.prikaz,
+            hint: it.oprava.compose
+                ? i18n("Or, if the compose file is yours, publish the port only locally: %1", it.oprava.compose) : ""
         }))
+        // The same list is not set again: it would close an open "How to fix"
+        if (JSON.stringify(list) !== JSON.stringify(attention)) attention = list
         visiblePorts = group(d.porty.filter(it => it.stav === "sit" && !it.resit))
         blockedPorts = group(d.porty.filter(it => it.stav === "blok"))
         localPorts = group(d.porty.filter(it => it.stav === "mistni"))
         denials = d.apparmor.resit
         knownDenials = d.apparmor.zname
-        warnings = d.upozorneni.map(reason)
+        warnings = d.upozorneni.map(w => ({ text: reason(w), command: w.kod === "ufw_inactive" ? "sudo ufw enable" : "" }))
         interfaces = Object.keys(d.rozhrani).join(", ")
         errorText = ""
         health = !d.ufw ? "crit" : problems > 0 ? "warn" : "ok"
@@ -173,7 +178,7 @@ PlasmoidItem {
                                                             : PlasmaCore.Types.PassiveStatus
     toolTipMainText: headline()
     toolTipSubText: health === "error" ? errorText
-        : attention.map(a => a.title).concat(warnings, [agoText()]).join("\n")
+        : attention.map(a => a.title).concat(warnings.map(w => w.text), [agoText()]).join("\n")
     toolTipTextFormat: Text.PlainText
 
     onExpandedChanged: {
@@ -317,9 +322,10 @@ PlasmoidItem {
                 Repeater {
                     model: root.warnings
                     PortRow {
-                        required property string modelData
+                        required property var modelData
                         kind: "bad"
-                        title: modelData
+                        title: modelData.text
+                        command: modelData.command
                     }
                 }
 
@@ -336,6 +342,8 @@ PlasmoidItem {
                             title: modelData.title
                             detail: modelData.detail
                             url: modelData.url
+                            command: modelData.command
+                            hint: modelData.hint
                             action: i18n("Mark as known")
                             onTriggered: root.setKnown(modelData.id, true)
                         }
