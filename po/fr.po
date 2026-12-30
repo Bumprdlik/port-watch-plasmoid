@@ -47,8 +47,20 @@ msgid "no network connected"
 msgstr "aucun réseau connecté"
 
 #: package/contents/ui/main.qml
-msgid "ufw is off"
-msgstr "ufw est désactivé"
+msgid "no firewall is running"
+msgstr "aucun pare-feu actif"
+
+#: package/contents/ui/main.qml
+msgid "%1 is off"
+msgstr "%1 est désactivé"
+
+#: package/contents/ui/main.qml
+msgid "the ufw rules cannot be read"
+msgstr "les règles ufw sont illisibles"
+
+#: package/contents/ui/main.qml
+msgid "the nftables rules are not understood"
+msgstr "les règles nftables ne sont pas interprétées"
 
 #: package/contents/ui/main.qml
 msgid "ufw does not cover IPv6"
@@ -59,36 +71,32 @@ msgid "built-in ufw rule"
 msgstr "règle intégrée à ufw"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw (%1)"
-msgstr "autorisé dans ufw (%1)"
+msgid "allowed in %1 (%2)"
+msgstr "autorisé dans %1 (%2)"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw"
-msgstr "autorisé dans ufw"
+msgid "allowed in %1"
+msgstr "autorisé dans %1"
 
 #: package/contents/ui/main.qml
 msgid "%1, only from %2"
 msgstr "%1, seulement depuis %2"
 
 #: package/contents/ui/main.qml
-msgid "denied in ufw"
-msgstr "refusé dans ufw"
-
-#: package/contents/ui/main.qml
-msgid "blocked by ufw"
-msgstr "bloqué par ufw"
-
-#: package/contents/ui/main.qml
-msgid "ufw lets everything in by default"
-msgstr "ufw laisse tout entrer par défaut"
-
-#: package/contents/ui/main.qml
-msgid "Docker bypasses ufw and nothing blocks it on %1"
-msgstr "Docker contourne ufw et rien ne le bloque sur %1"
+msgid "denied in %1"
+msgstr "refusé dans %1"
 
 #: package/contents/ui/main.qml
 msgid "blocked by %1"
 msgstr "bloqué par %1"
+
+#: package/contents/ui/main.qml
+msgid "%1 lets everything in by default"
+msgstr "%1 laisse tout entrer par défaut"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses the firewall and nothing blocks it on %1"
+msgstr "Docker contourne le pare-feu et rien ne le bloque sur %1"
 
 #: package/contents/ui/main.qml
 msgid "Docker is running but does not answer, container names are missing"
@@ -101,8 +109,20 @@ msgstr[0] "Une règle DOCKER-USER n’a pas pu être lue et est ignorée"
 msgstr[1] "%1 règles DOCKER-USER n’ont pas pu être lues et sont ignorées"
 
 #: package/contents/ui/main.qml
-msgid "The ufw firewall is off"
-msgstr "Le pare-feu ufw est désactivé"
+msgid "No firewall is running"
+msgstr "Aucun pare-feu actif"
+
+#: package/contents/ui/main.qml
+msgid "The %1 firewall is off"
+msgstr "Le pare-feu %1 est désactivé"
+
+#: package/contents/ui/main.qml
+msgid "The ufw rules can only be read by root, so it is not known which ports are blocked"
+msgstr "Seul root peut lire les règles ufw, on ne sait donc pas quels ports sont bloqués"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch does not understand nftables rules, so it is not known which ports are blocked"
+msgstr "Port Watch n’interprète pas les règles nftables, on ne sait donc pas quels ports sont bloqués"
 
 #: package/contents/ui/main.qml
 msgid "%1 temporary port"
@@ -115,8 +135,8 @@ msgid "%1 (marked as known)"
 msgstr "%1 (marqué comme connu)"
 
 #: package/contents/ui/main.qml
-msgid "porty did not run (~/.local/bin/porty)"
-msgstr "porty ne s’est pas exécuté (~/.local/bin/porty)"
+msgid "The check did not return any result"
+msgstr "La vérification n’a renvoyé aucun résultat"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -171,6 +191,10 @@ msgstr[1] "Vérifié il y a %1 minutes"
 #: package/contents/ui/main.qml
 msgid "Check now"
 msgstr "Vérifier"
+
+#: package/contents/ui/main.qml
+msgid "Nothing protects the ports below"
+msgstr "Rien ne protège les ports ci-dessous"
 
 #: package/contents/ui/main.qml
 msgid "Visible from the network (%1)"

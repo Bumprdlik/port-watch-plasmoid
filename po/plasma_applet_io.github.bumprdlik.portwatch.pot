@@ -54,7 +54,19 @@ msgid "no network connected"
 msgstr ""
 
 #: package/contents/ui/main.qml
-msgid "ufw is off"
+msgid "no firewall is running"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "%1 is off"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "the ufw rules cannot be read"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "the nftables rules are not understood"
 msgstr ""
 
 #: package/contents/ui/main.qml
@@ -66,11 +78,11 @@ msgid "built-in ufw rule"
 msgstr ""
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw (%1)"
+msgid "allowed in %1 (%2)"
 msgstr ""
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw"
+msgid "allowed in %1"
 msgstr ""
 
 #: package/contents/ui/main.qml
@@ -78,23 +90,19 @@ msgid "%1, only from %2"
 msgstr ""
 
 #: package/contents/ui/main.qml
-msgid "denied in ufw"
-msgstr ""
-
-#: package/contents/ui/main.qml
-msgid "blocked by ufw"
-msgstr ""
-
-#: package/contents/ui/main.qml
-msgid "ufw lets everything in by default"
-msgstr ""
-
-#: package/contents/ui/main.qml
-msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgid "denied in %1"
 msgstr ""
 
 #: package/contents/ui/main.qml
 msgid "blocked by %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "%1 lets everything in by default"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses the firewall and nothing blocks it on %1"
 msgstr ""
 
 #: package/contents/ui/main.qml
@@ -108,7 +116,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: package/contents/ui/main.qml
-msgid "The ufw firewall is off"
+msgid "No firewall is running"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "The %1 firewall is off"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "The ufw rules can only be read by root, so it is not known which ports are blocked"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Port Watch does not understand nftables rules, so it is not known which ports are blocked"
 msgstr ""
 
 #: package/contents/ui/main.qml
@@ -122,7 +142,7 @@ msgid "%1 (marked as known)"
 msgstr ""
 
 #: package/contents/ui/main.qml
-msgid "porty did not run (~/.local/bin/porty)"
+msgid "The check did not return any result"
 msgstr ""
 
 #: package/contents/ui/main.qml
@@ -177,6 +197,10 @@ msgstr[1] ""
 
 #: package/contents/ui/main.qml
 msgid "Check now"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Nothing protects the ports below"
 msgstr ""
 
 #: package/contents/ui/main.qml

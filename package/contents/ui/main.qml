@@ -1,10 +1,11 @@
 // Port Watch: which ports of this computer can be reached from the network.
-// All the work is done by ~/.local/bin/porty --json; this only shows it.
+// All the work is done by ../code/portwatch.py --json; this only shows it.
 // green  = nothing new and nothing unprotected
 // orange = a port or an AppArmor denial needs attention
-// red    = ufw is off
+// red    = no firewall
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
@@ -15,7 +16,9 @@ import org.kde.notification
 PlasmoidItem {
     id: root
 
-    readonly property string tool: "\"$HOME/.local/bin/porty\""
+    // Started through python3, because an installed package loses the executable bit
+    readonly property string tool: "python3 -I " + quoted(decodeURIComponent(
+        Qt.resolvedUrl("../code/portwatch.py").toString().replace(/^file:\/\//, "")))
 
     property string health: "pending"      // pending | ok | warn | crit | error
     property string errorText: ""
@@ -30,45 +33,59 @@ PlasmoidItem {
     property var localPorts: []
     property var denials: []
     property int knownDenials: 0
-    property var warnings: []
+    property bool hasAppArmor: false
+    property var warnings: []             // {text, command}
+    property var notes: []                // texts that need no action
+    property string firewallOff: ""
     property string interfaces: ""
     readonly property int problems: attention.length + denials.length + warnings.length
 
     function check() {
         if (running) { again = true; return }
         running = true
-        exec.connectSource(tool + " --json --zaloz")
+        exec.connectSource(tool + " --json --init")
     }
+
+    function quoted(s) { return "'" + s.replace(/'/g, "'\\''") + "'" }
 
     // Process names end up in the id, so it has to be quoted for the shell
     function setKnown(id, known) {
-        change.connectSource(tool + (known ? " --znam " : " --neznam ")
-                             + "'" + id.replace(/'/g, "'\\''") + "'")
+        change.connectSource(tool + (known ? " --known " : " --forget ") + quoted(id))
     }
 
     function reason(d) {
         const p = d.param
-        switch (d.kod) {
+        switch (d.code) {
         case "no_network": return i18n("no network connected")
-        case "ufw_off": return i18n("ufw is off")
+        case "fw_none": return i18n("no firewall is running")
+        case "fw_off": return i18n("%1 is off", p.fw)
+        case "fw_unreadable": return i18n("the ufw rules cannot be read")
+        case "fw_unknown": return i18n("the nftables rules are not understood")
         case "ufw_no_v6": return i18n("ufw does not cover IPv6")
         case "ufw_base": return i18n("built-in ufw rule")
-        case "ufw_allow": {
-            const by = p.app ? i18n("allowed in ufw (%1)", p.app) : i18n("allowed in ufw")
+        case "allowed": {
+            const by = p.name ? i18n("allowed in %1 (%2)", p.fw, p.name) : i18n("allowed in %1", p.fw)
             return p.src ? i18n("%1, only from %2", by, p.src) : by
         }
-        case "ufw_deny": return i18n("denied in ufw")
-        case "ufw_default_drop": return i18n("blocked by ufw")
-        case "ufw_default_allow": return i18n("ufw lets everything in by default")
-        case "docker_open": return i18n("Docker bypasses ufw and nothing blocks it on %1", p.iface)
-        case "docker_rule": return i18n("blocked by %1", p.source)
+        case "denied": return i18n("denied in %1", p.fw)
+        case "blocked": return i18n("blocked by %1", p.by)
+        case "default_allow": return i18n("%1 lets everything in by default", p.fw)
+        case "docker_open": return i18n("Docker bypasses the firewall and nothing blocks it on %1", p.iface)
         case "docker_silent": return i18n("Docker is running but does not answer, container names are missing")
         case "unknown_rules": return i18np("One DOCKER-USER rule could not be read and is ignored",
                                            "%1 DOCKER-USER rules could not be read and are ignored", p.count)
-        case "ufw_inactive": return i18n("The ufw firewall is off")
-        case "loopback": return ""
         }
-        return d.text
+        return ""
+    }
+    // The same as a sentence about the whole computer
+    function warning(d) {
+        switch (d.code) {
+        case "fw_none": return i18n("No firewall is running")
+        case "fw_off": return i18n("The %1 firewall is off", d.param.fw)
+        case "fw_unreadable": return i18n("The ufw rules can only be read by root, so it is not known which ports are blocked")
+        case "fw_unknown": return i18n("Port Watch does not understand nftables rules, so it is not known which ports are blocked")
+        }
+        return reason(d)
     }
 
     function webUrl(it) {
@@ -84,8 +101,8 @@ PlasmoidItem {
     function group(list) {
         const groups = {}, order = []
         for (const it of list) {
-            const exposed = it.stav === "sit" && !it.zamerne
-            const key = [it.kdo, it.duvod.text, it.dynamicky, exposed ? it.id : ""].join("|")
+            const exposed = it.state === "network" && !it.intended
+            const key = [it.owner, JSON.stringify(it.reason), it.temporary, exposed ? it.id : ""].join("|")
             if (!groups[key]) { groups[key] = { first: it, exposed: exposed, ports: {} }; order.push(key) }
             const ports = groups[key].ports
             if (!ports[it.port]) ports[it.port] = []
@@ -99,13 +116,13 @@ PlasmoidItem {
                 if (!byProto[proto]) byProto[proto] = []
                 byProto[proto].push(n)
             }
-            const ports = g.first.dynamicky && numbers.length > 1
+            const ports = g.first.temporary && numbers.length > 1
                 ? i18np("%1 temporary port", "%1 temporary ports", numbers.length)
                 : Object.keys(byProto).map(p => byProto[p].join(", ") + " " + p).join(", ")
-            const why = reason(g.first.duvod)
-            return { title: ports + " · " + g.first.kdo,
+            const why = reason(g.first.reason)
+            return { title: ports + " · " + g.first.owner,
                      detail: g.exposed ? i18n("%1 (marked as known)", why) : why,
-                     kind: g.exposed ? "known" : g.first.stav === "sit" ? "ok" : "plain",
+                     kind: g.exposed ? "known" : g.first.state === "network" ? "ok" : "plain",
                      id: g.exposed ? g.first.id : "" }
         })
     }
@@ -114,29 +131,31 @@ PlasmoidItem {
         let d
         try { d = JSON.parse(text) } catch (e) {
             health = "error"
-            errorText = stderr.trim() || i18n("porty did not run (~/.local/bin/porty)")
+            errorText = stderr.trim() || i18n("The check did not return any result")
             return
         }
-        const bad = d.porty.filter(it => it.resit)
-        const list = bad.map(it => ({
+        const list = d.ports.filter(it => it.attention).map(it => ({
             id: it.id, url: webUrl(it),
-            title: it.port + " " + it.proto + " · " + it.kdo,
-            detail: it.zamerne ? i18n("new, %1", reason(it.duvod)) : reason(it.duvod),
-            command: it.oprava.prikaz,
-            hint: it.oprava.compose
-                ? i18n("Or, if the compose file is yours, publish the port only locally: %1", it.oprava.compose) : ""
+            title: it.port + " " + it.proto + " · " + it.owner,
+            detail: it.intended ? i18n("new, %1", reason(it.reason)) : reason(it.reason),
+            command: it.fix.command,
+            hint: it.fix.compose
+                ? i18n("Or, if the compose file is yours, publish the port only locally: %1", it.fix.compose) : ""
         }))
         // The same list is not set again: it would close an open "How to fix"
         if (JSON.stringify(list) !== JSON.stringify(attention)) attention = list
-        visiblePorts = group(d.porty.filter(it => it.stav === "sit" && !it.resit))
-        blockedPorts = group(d.porty.filter(it => it.stav === "blok"))
-        localPorts = group(d.porty.filter(it => it.stav === "mistni"))
-        denials = d.apparmor.resit
-        knownDenials = d.apparmor.zname
-        warnings = d.upozorneni.map(w => ({ text: reason(w), command: w.kod === "ufw_inactive" ? "sudo ufw enable" : "" }))
-        interfaces = Object.keys(d.rozhrani).join(", ")
+        visiblePorts = group(d.ports.filter(it => it.state === "network" && !it.attention))
+        blockedPorts = group(d.ports.filter(it => it.state === "blocked"))
+        localPorts = group(d.ports.filter(it => it.state === "local"))
+        hasAppArmor = d.apparmor !== null
+        denials = hasAppArmor ? d.apparmor.new : []
+        knownDenials = hasAppArmor ? d.apparmor.known : 0
+        warnings = d.warnings.map(w => ({ text: warning(w), command: w.fix }))
+        notes = d.notes.map(reason)
+        firewallOff = d.protected ? "" : warnings[0].text
+        interfaces = Object.keys(d.interfaces).join(", ")
         errorText = ""
-        health = !d.ufw ? "crit" : problems > 0 ? "warn" : "ok"
+        health = !d.protected ? "crit" : problems > 0 ? "warn" : "ok"
         announce()
     }
 
@@ -158,7 +177,7 @@ PlasmoidItem {
         switch (health) {
         case "pending": return i18n("Port Watch")
         case "error": return i18n("The check failed")
-        case "crit": return i18n("The ufw firewall is off")
+        case "crit": return firewallOff
         case "ok": return i18n("Nothing unexpected is reachable")
         }
         return i18np("%1 thing needs attention", "%1 things need attention", problems)
@@ -314,6 +333,7 @@ PlasmoidItem {
             Layout.fillWidth: true
             Layout.fillHeight: true
             contentWidth: availableWidth
+            QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
             ColumnLayout {
                 width: scroll.availableWidth
@@ -331,7 +351,7 @@ PlasmoidItem {
                     PortRow {
                         required property var modelData
                         kind: "bad"
-                        title: modelData.text
+                        title: root.health === "crit" && root.warnings.length === 1 ? i18n("Nothing protects the ports below") : modelData.text
                         command: modelData.command
                     }
                 }
@@ -396,8 +416,15 @@ PlasmoidItem {
                         }
                     }
                 }
+                Repeater {
+                    model: root.notes
+                    PortRow {
+                        required property string modelData
+                        title: modelData
+                    }
+                }
                 Section {
-                    visible: !root.unsure
+                    visible: !root.unsure && root.hasAppArmor
                     open: root.denials.length > 0
                     title: root.denials.length > 0
                         ? i18n("AppArmor: %1 new, %2 known", root.denials.length, root.knownDenials)
@@ -407,8 +434,8 @@ PlasmoidItem {
                         PortRow {
                             required property var modelData
                             kind: "bad"
-                            title: modelData.profil + " · " + modelData.operace + " " + modelData.cil
-                            detail: i18n("denied %1×, last on %2", modelData.pocet, modelData.naposledy)
+                            title: modelData.profile + " · " + modelData.operation + " " + modelData.target
+                            detail: i18n("denied %1×, last on %2", modelData.count, modelData.last)
                             action: i18n("Mark as known")
                             onTriggered: root.setKnown(modelData.id, true)
                         }

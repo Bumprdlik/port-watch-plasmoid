@@ -47,8 +47,20 @@ msgid "no network connected"
 msgstr "ネットワークに接続していません"
 
 #: package/contents/ui/main.qml
-msgid "ufw is off"
-msgstr "ufw が無効です"
+msgid "no firewall is running"
+msgstr "ファイアウォールが動作していません"
+
+#: package/contents/ui/main.qml
+msgid "%1 is off"
+msgstr "%1 が無効です"
+
+#: package/contents/ui/main.qml
+msgid "the ufw rules cannot be read"
+msgstr "ufw のルールを読み取れません"
+
+#: package/contents/ui/main.qml
+msgid "the nftables rules are not understood"
+msgstr "nftables のルールを解釈できません"
 
 #: package/contents/ui/main.qml
 msgid "ufw does not cover IPv6"
@@ -59,36 +71,32 @@ msgid "built-in ufw rule"
 msgstr "ufw の組み込みルール"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw (%1)"
-msgstr "ufw で許可 (%1)"
+msgid "allowed in %1 (%2)"
+msgstr "%1 で許可 (%2)"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw"
-msgstr "ufw で許可"
+msgid "allowed in %1"
+msgstr "%1 で許可"
 
 #: package/contents/ui/main.qml
 msgid "%1, only from %2"
 msgstr "%1、%2 からのみ"
 
 #: package/contents/ui/main.qml
-msgid "denied in ufw"
-msgstr "ufw で拒否"
-
-#: package/contents/ui/main.qml
-msgid "blocked by ufw"
-msgstr "ufw がブロック"
-
-#: package/contents/ui/main.qml
-msgid "ufw lets everything in by default"
-msgstr "ufw は既定ですべての着信を許可しています"
-
-#: package/contents/ui/main.qml
-msgid "Docker bypasses ufw and nothing blocks it on %1"
-msgstr "Docker が ufw を迂回し、%1 では何もブロックしていません"
+msgid "denied in %1"
+msgstr "%1 で拒否"
 
 #: package/contents/ui/main.qml
 msgid "blocked by %1"
 msgstr "%1 がブロック"
+
+#: package/contents/ui/main.qml
+msgid "%1 lets everything in by default"
+msgstr "%1 は既定ですべての着信を許可しています"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses the firewall and nothing blocks it on %1"
+msgstr "Docker がファイアウォールを迂回し、%1 では何もブロックしていません"
 
 #: package/contents/ui/main.qml
 msgid "Docker is running but does not answer, container names are missing"
@@ -100,8 +108,20 @@ msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
 msgstr[0] "DOCKER-USER のルール %1 件を読み取れないため無視しています"
 
 #: package/contents/ui/main.qml
-msgid "The ufw firewall is off"
-msgstr "ufw ファイアウォールが無効です"
+msgid "No firewall is running"
+msgstr "ファイアウォールが動作していません"
+
+#: package/contents/ui/main.qml
+msgid "The %1 firewall is off"
+msgstr "%1 ファイアウォールが無効です"
+
+#: package/contents/ui/main.qml
+msgid "The ufw rules can only be read by root, so it is not known which ports are blocked"
+msgstr "ufw のルールは root しか読み取れないため、どのポートがブロックされているか分かりません"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch does not understand nftables rules, so it is not known which ports are blocked"
+msgstr "Port Watch は nftables のルールを解釈できないため、どのポートがブロックされているか分かりません"
 
 #: package/contents/ui/main.qml
 msgid "%1 temporary port"
@@ -113,8 +133,8 @@ msgid "%1 (marked as known)"
 msgstr "%1 (既知に設定済み)"
 
 #: package/contents/ui/main.qml
-msgid "porty did not run (~/.local/bin/porty)"
-msgstr "porty を実行できませんでした (~/.local/bin/porty)"
+msgid "The check did not return any result"
+msgstr "確認の結果が返されませんでした"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -166,6 +186,10 @@ msgstr[0] "%1 分前に確認しました"
 #: package/contents/ui/main.qml
 msgid "Check now"
 msgstr "今すぐ確認"
+
+#: package/contents/ui/main.qml
+msgid "Nothing protects the ports below"
+msgstr "以下のポートは保護されていません"
 
 #: package/contents/ui/main.qml
 msgid "Visible from the network (%1)"

@@ -47,8 +47,20 @@ msgid "no network connected"
 msgstr "未连接网络"
 
 #: package/contents/ui/main.qml
-msgid "ufw is off"
-msgstr "ufw 已关闭"
+msgid "no firewall is running"
+msgstr "没有防火墙在运行"
+
+#: package/contents/ui/main.qml
+msgid "%1 is off"
+msgstr "%1 已关闭"
+
+#: package/contents/ui/main.qml
+msgid "the ufw rules cannot be read"
+msgstr "无法读取 ufw 规则"
+
+#: package/contents/ui/main.qml
+msgid "the nftables rules are not understood"
+msgstr "无法解析 nftables 规则"
 
 #: package/contents/ui/main.qml
 msgid "ufw does not cover IPv6"
@@ -59,36 +71,32 @@ msgid "built-in ufw rule"
 msgstr "ufw 内置规则"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw (%1)"
-msgstr "ufw 已允许（%1）"
+msgid "allowed in %1 (%2)"
+msgstr "%1 已允许（%2）"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw"
-msgstr "ufw 已允许"
+msgid "allowed in %1"
+msgstr "%1 已允许"
 
 #: package/contents/ui/main.qml
 msgid "%1, only from %2"
 msgstr "%1，仅限来自 %2"
 
 #: package/contents/ui/main.qml
-msgid "denied in ufw"
-msgstr "ufw 已拒绝"
-
-#: package/contents/ui/main.qml
-msgid "blocked by ufw"
-msgstr "已被 ufw 阻止"
-
-#: package/contents/ui/main.qml
-msgid "ufw lets everything in by default"
-msgstr "ufw 默认允许所有传入连接"
-
-#: package/contents/ui/main.qml
-msgid "Docker bypasses ufw and nothing blocks it on %1"
-msgstr "Docker 绕过了 ufw，在 %1 上没有任何阻止"
+msgid "denied in %1"
+msgstr "%1 已拒绝"
 
 #: package/contents/ui/main.qml
 msgid "blocked by %1"
 msgstr "已被 %1 阻止"
+
+#: package/contents/ui/main.qml
+msgid "%1 lets everything in by default"
+msgstr "%1 默认允许所有传入连接"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses the firewall and nothing blocks it on %1"
+msgstr "Docker 绕过了防火墙，在 %1 上没有任何阻止"
 
 #: package/contents/ui/main.qml
 msgid "Docker is running but does not answer, container names are missing"
@@ -100,8 +108,20 @@ msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
 msgstr[0] "%1 条 DOCKER-USER 规则无法读取，已忽略"
 
 #: package/contents/ui/main.qml
-msgid "The ufw firewall is off"
-msgstr "ufw 防火墙已关闭"
+msgid "No firewall is running"
+msgstr "没有防火墙在运行"
+
+#: package/contents/ui/main.qml
+msgid "The %1 firewall is off"
+msgstr "%1 防火墙已关闭"
+
+#: package/contents/ui/main.qml
+msgid "The ufw rules can only be read by root, so it is not known which ports are blocked"
+msgstr "只有 root 可以读取 ufw 规则，因此无法得知哪些端口已被阻止"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch does not understand nftables rules, so it is not known which ports are blocked"
+msgstr "Port Watch 无法解析 nftables 规则，因此无法得知哪些端口已被阻止"
 
 #: package/contents/ui/main.qml
 msgid "%1 temporary port"
@@ -113,8 +133,8 @@ msgid "%1 (marked as known)"
 msgstr "%1（已标记为已知）"
 
 #: package/contents/ui/main.qml
-msgid "porty did not run (~/.local/bin/porty)"
-msgstr "porty 未能运行（~/.local/bin/porty）"
+msgid "The check did not return any result"
+msgstr "检查未返回任何结果"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -166,6 +186,10 @@ msgstr[0] "%1 分钟前检查过"
 #: package/contents/ui/main.qml
 msgid "Check now"
 msgstr "立即检查"
+
+#: package/contents/ui/main.qml
+msgid "Nothing protects the ports below"
+msgstr "以下端口没有任何保护"
 
 #: package/contents/ui/main.qml
 msgid "Visible from the network (%1)"

@@ -47,8 +47,20 @@ msgid "no network connected"
 msgstr "žádná síť není připojená"
 
 #: package/contents/ui/main.qml
-msgid "ufw is off"
-msgstr "ufw je vypnutý"
+msgid "no firewall is running"
+msgstr "neběží žádný firewall"
+
+#: package/contents/ui/main.qml
+msgid "%1 is off"
+msgstr "%1 je vypnutý"
+
+#: package/contents/ui/main.qml
+msgid "the ufw rules cannot be read"
+msgstr "pravidla ufw nejdou přečíst"
+
+#: package/contents/ui/main.qml
+msgid "the nftables rules are not understood"
+msgstr "pravidlům nftables nerozumím"
 
 #: package/contents/ui/main.qml
 msgid "ufw does not cover IPv6"
@@ -59,36 +71,32 @@ msgid "built-in ufw rule"
 msgstr "základní pravidlo ufw"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw (%1)"
-msgstr "povoleno v ufw (%1)"
+msgid "allowed in %1 (%2)"
+msgstr "povoleno v %1 (%2)"
 
 #: package/contents/ui/main.qml
-msgid "allowed in ufw"
-msgstr "povoleno v ufw"
+msgid "allowed in %1"
+msgstr "povoleno v %1"
 
 #: package/contents/ui/main.qml
 msgid "%1, only from %2"
 msgstr "%1, jen z %2"
 
 #: package/contents/ui/main.qml
-msgid "denied in ufw"
-msgstr "zakázáno v ufw"
-
-#: package/contents/ui/main.qml
-msgid "blocked by ufw"
-msgstr "blokuje ufw"
-
-#: package/contents/ui/main.qml
-msgid "ufw lets everything in by default"
-msgstr "ufw ve výchozím stavu pouští dovnitř vše"
-
-#: package/contents/ui/main.qml
-msgid "Docker bypasses ufw and nothing blocks it on %1"
-msgstr "Docker obchází ufw a na %1 ho nic neblokuje"
+msgid "denied in %1"
+msgstr "zakázáno v %1"
 
 #: package/contents/ui/main.qml
 msgid "blocked by %1"
 msgstr "blokuje %1"
+
+#: package/contents/ui/main.qml
+msgid "%1 lets everything in by default"
+msgstr "%1 ve výchozím stavu pouští dovnitř vše"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses the firewall and nothing blocks it on %1"
+msgstr "Docker obchází firewall a na %1 ho nic neblokuje"
 
 #: package/contents/ui/main.qml
 msgid "Docker is running but does not answer, container names are missing"
@@ -102,8 +110,20 @@ msgstr[1] "%1 pravidla DOCKER-USER nešla přečíst a neberou se v úvahu"
 msgstr[2] "%1 pravidel DOCKER-USER nešlo přečíst a neberou se v úvahu"
 
 #: package/contents/ui/main.qml
-msgid "The ufw firewall is off"
-msgstr "Firewall ufw je vypnutý"
+msgid "No firewall is running"
+msgstr "Neběží žádný firewall"
+
+#: package/contents/ui/main.qml
+msgid "The %1 firewall is off"
+msgstr "Firewall %1 je vypnutý"
+
+#: package/contents/ui/main.qml
+msgid "The ufw rules can only be read by root, so it is not known which ports are blocked"
+msgstr "Pravidla ufw může číst jen root, takže není jasné, které porty jsou blokované"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch does not understand nftables rules, so it is not known which ports are blocked"
+msgstr "Port Watch nerozumí pravidlům nftables, takže není jasné, které porty jsou blokované"
 
 #: package/contents/ui/main.qml
 msgid "%1 temporary port"
@@ -117,8 +137,8 @@ msgid "%1 (marked as known)"
 msgstr "%1 (označeno jako známé)"
 
 #: package/contents/ui/main.qml
-msgid "porty did not run (~/.local/bin/porty)"
-msgstr "porty se nespustilo (~/.local/bin/porty)"
+msgid "The check did not return any result"
+msgstr "Kontrola nevrátila žádný výsledek"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -176,6 +196,10 @@ msgstr[2] "Zkontrolováno před %1 minutami"
 #: package/contents/ui/main.qml
 msgid "Check now"
 msgstr "Zkontrolovat"
+
+#: package/contents/ui/main.qml
+msgid "Nothing protects the ports below"
+msgstr "Porty níže nic nechrání"
 
 #: package/contents/ui/main.qml
 msgid "Visible from the network (%1)"
