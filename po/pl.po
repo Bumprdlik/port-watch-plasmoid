@@ -1,0 +1,222 @@
+# Polish translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.portwatch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: package/contents/config/config.qml
+msgid "General"
+msgstr "Ogólne"
+
+#: package/contents/ui/PortRow.qml
+msgid "Open in browser"
+msgstr "Otwórz w przeglądarce"
+
+#: package/contents/ui/PortRow.qml
+msgid "How to fix"
+msgstr "Jak naprawić"
+
+#: package/contents/ui/PortRow.qml
+msgid "Run this in a terminal:"
+msgstr "Uruchom to w terminalu:"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Check every (minutes):"
+msgstr "Sprawdzaj co (minut):"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Notify when a port needs attention"
+msgstr "Powiadamiaj, gdy port wymaga uwagi"
+
+#: package/contents/ui/main.qml
+msgid "no network connected"
+msgstr "brak połączenia z siecią"
+
+#: package/contents/ui/main.qml
+msgid "ufw is off"
+msgstr "ufw jest wyłączony"
+
+#: package/contents/ui/main.qml
+msgid "ufw does not cover IPv6"
+msgstr "ufw nie obejmuje IPv6"
+
+#: package/contents/ui/main.qml
+msgid "built-in ufw rule"
+msgstr "wbudowana reguła ufw"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw (%1)"
+msgstr "dozwolone w ufw (%1)"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw"
+msgstr "dozwolone w ufw"
+
+#: package/contents/ui/main.qml
+msgid "%1, only from %2"
+msgstr "%1, tylko z %2"
+
+#: package/contents/ui/main.qml
+msgid "denied in ufw"
+msgstr "zabronione w ufw"
+
+#: package/contents/ui/main.qml
+msgid "blocked by ufw"
+msgstr "blokowane przez ufw"
+
+#: package/contents/ui/main.qml
+msgid "ufw lets everything in by default"
+msgstr "ufw domyślnie wpuszcza wszystko"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgstr "Docker omija ufw i nic go nie blokuje na %1"
+
+#: package/contents/ui/main.qml
+msgid "blocked by %1"
+msgstr "blokowane przez %1"
+
+#: package/contents/ui/main.qml
+msgid "Docker is running but does not answer, container names are missing"
+msgstr "Docker działa, ale nie odpowiada, brakuje nazw kontenerów"
+
+#: package/contents/ui/main.qml
+msgid "One DOCKER-USER rule could not be read and is ignored"
+msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
+msgstr[0] "Nie udało się odczytać jednej reguły DOCKER-USER, została pominięta"
+msgstr[1] "Nie udało się odczytać %1 reguł DOCKER-USER, zostały pominięte"
+msgstr[2] "Nie udało się odczytać %1 reguł DOCKER-USER, zostały pominięte"
+
+#: package/contents/ui/main.qml
+msgid "The ufw firewall is off"
+msgstr "Zapora ufw jest wyłączona"
+
+#: package/contents/ui/main.qml
+msgid "%1 temporary port"
+msgid_plural "%1 temporary ports"
+msgstr[0] "%1 port tymczasowy"
+msgstr[1] "%1 porty tymczasowe"
+msgstr[2] "%1 portów tymczasowych"
+
+#: package/contents/ui/main.qml
+msgid "%1 (marked as known)"
+msgstr "%1 (oznaczone jako znane)"
+
+#: package/contents/ui/main.qml
+msgid "porty did not run (~/.local/bin/porty)"
+msgstr "porty nie uruchomiło się (~/.local/bin/porty)"
+
+#: package/contents/ui/main.qml
+msgid "new, %1"
+msgstr "nowe, %1"
+
+#: package/contents/ui/main.qml
+msgid "Or, if the compose file is yours, publish the port only locally: %1"
+msgstr "Albo, jeśli plik compose należy do Ciebie, udostępnij port tylko lokalnie: %1"
+
+#: package/contents/ui/main.qml
+msgid "A port is reachable from the network"
+msgid_plural "%1 ports are reachable from the network"
+msgstr[0] "Port jest dostępny z sieci"
+msgstr[1] "%1 porty są dostępne z sieci"
+msgstr[2] "%1 portów jest dostępnych z sieci"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch"
+msgstr "Port Watch"
+
+#: package/contents/ui/main.qml
+msgid "The check failed"
+msgstr "Sprawdzanie nie powiodło się"
+
+#: package/contents/ui/main.qml
+msgid "Nothing unexpected is reachable"
+msgstr "Nic nieoczekiwanego nie jest dostępne"
+
+#: package/contents/ui/main.qml
+msgid "%1 thing needs attention"
+msgid_plural "%1 things need attention"
+msgstr[0] "%1 rzecz wymaga uwagi"
+msgstr[1] "%1 rzeczy wymagają uwagi"
+msgstr[2] "%1 rzeczy wymaga uwagi"
+
+#: package/contents/ui/main.qml
+msgid "Checking…"
+msgstr "Sprawdzanie…"
+
+#: package/contents/ui/main.qml
+msgid "Not checked yet"
+msgstr "Jeszcze nie sprawdzono"
+
+#: package/contents/ui/main.qml
+msgid "Checked just now"
+msgstr "Sprawdzono przed chwilą"
+
+#: package/contents/ui/main.qml
+msgid "Checked %1 minute ago"
+msgid_plural "Checked %1 minutes ago"
+msgstr[0] "Sprawdzono %1 minutę temu"
+msgstr[1] "Sprawdzono %1 minuty temu"
+msgstr[2] "Sprawdzono %1 minut temu"
+
+#: package/contents/ui/main.qml
+msgid "Check now"
+msgstr "Sprawdź teraz"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network (%1)"
+msgstr "Widoczne z sieci (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network"
+msgstr "Widoczne z sieci"
+
+#: package/contents/ui/main.qml
+msgid "Mark as known"
+msgstr "Oznacz jako znane"
+
+#: package/contents/ui/main.qml
+msgid "Watch again"
+msgstr "Obserwuj ponownie"
+
+#: package/contents/ui/main.qml
+msgid "Nothing"
+msgstr "Nic"
+
+#: package/contents/ui/main.qml
+msgid "Blocked (%1)"
+msgstr "Zablokowane (%1)"
+
+#: package/contents/ui/main.qml
+msgid "This computer only (%1)"
+msgstr "Tylko ten komputer (%1)"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: %1 new, %2 known"
+msgstr "AppArmor: nowe %1, znane %2"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: nothing new, %1 known"
+msgstr "AppArmor: nic nowego, znane %1"
+
+#: package/contents/ui/main.qml
+msgid "denied %1×, last on %2"
+msgstr "odmówiono %1×, ostatnio %2"
+
+#: package/contents/ui/main.qml
+msgid "Denials of the last 7 days"
+msgstr "Odmowy z ostatnich 7 dni"

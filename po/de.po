@@ -1,0 +1,217 @@
+# German translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.portwatch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: package/contents/config/config.qml
+msgid "General"
+msgstr "Allgemein"
+
+#: package/contents/ui/PortRow.qml
+msgid "Open in browser"
+msgstr "Im Browser öffnen"
+
+#: package/contents/ui/PortRow.qml
+msgid "How to fix"
+msgstr "Beheben"
+
+#: package/contents/ui/PortRow.qml
+msgid "Run this in a terminal:"
+msgstr "Im Terminal ausführen:"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copied"
+msgstr "Kopiert"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copy"
+msgstr "Kopieren"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Check every (minutes):"
+msgstr "Prüfen alle (Minuten):"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Notify when a port needs attention"
+msgstr "Benachrichtigen, wenn ein Port Aufmerksamkeit braucht"
+
+#: package/contents/ui/main.qml
+msgid "no network connected"
+msgstr "kein Netzwerk verbunden"
+
+#: package/contents/ui/main.qml
+msgid "ufw is off"
+msgstr "ufw ist ausgeschaltet"
+
+#: package/contents/ui/main.qml
+msgid "ufw does not cover IPv6"
+msgstr "ufw deckt IPv6 nicht ab"
+
+#: package/contents/ui/main.qml
+msgid "built-in ufw rule"
+msgstr "eingebaute ufw-Regel"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw (%1)"
+msgstr "in ufw erlaubt (%1)"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw"
+msgstr "in ufw erlaubt"
+
+#: package/contents/ui/main.qml
+msgid "%1, only from %2"
+msgstr "%1, nur von %2"
+
+#: package/contents/ui/main.qml
+msgid "denied in ufw"
+msgstr "in ufw verboten"
+
+#: package/contents/ui/main.qml
+msgid "blocked by ufw"
+msgstr "von ufw blockiert"
+
+#: package/contents/ui/main.qml
+msgid "ufw lets everything in by default"
+msgstr "ufw lässt standardmäßig alles herein"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgstr "Docker umgeht ufw und nichts blockiert ihn auf %1"
+
+#: package/contents/ui/main.qml
+msgid "blocked by %1"
+msgstr "von %1 blockiert"
+
+#: package/contents/ui/main.qml
+msgid "Docker is running but does not answer, container names are missing"
+msgstr "Docker läuft, antwortet aber nicht, Containernamen fehlen"
+
+#: package/contents/ui/main.qml
+msgid "One DOCKER-USER rule could not be read and is ignored"
+msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
+msgstr[0] "Eine DOCKER-USER-Regel konnte nicht gelesen werden und wird ignoriert"
+msgstr[1] "%1 DOCKER-USER-Regeln konnten nicht gelesen werden und werden ignoriert"
+
+#: package/contents/ui/main.qml
+msgid "The ufw firewall is off"
+msgstr "Die Firewall ufw ist ausgeschaltet"
+
+#: package/contents/ui/main.qml
+msgid "%1 temporary port"
+msgid_plural "%1 temporary ports"
+msgstr[0] "%1 temporärer Port"
+msgstr[1] "%1 temporäre Ports"
+
+#: package/contents/ui/main.qml
+msgid "%1 (marked as known)"
+msgstr "%1 (als bekannt markiert)"
+
+#: package/contents/ui/main.qml
+msgid "porty did not run (~/.local/bin/porty)"
+msgstr "porty wurde nicht ausgeführt (~/.local/bin/porty)"
+
+#: package/contents/ui/main.qml
+msgid "new, %1"
+msgstr "neu, %1"
+
+#: package/contents/ui/main.qml
+msgid "Or, if the compose file is yours, publish the port only locally: %1"
+msgstr "Oder, falls die Compose-Datei Ihnen gehört, den Port nur lokal veröffentlichen: %1"
+
+#: package/contents/ui/main.qml
+msgid "A port is reachable from the network"
+msgid_plural "%1 ports are reachable from the network"
+msgstr[0] "Ein Port ist aus dem Netzwerk erreichbar"
+msgstr[1] "%1 Ports sind aus dem Netzwerk erreichbar"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch"
+msgstr "Port Watch"
+
+#: package/contents/ui/main.qml
+msgid "The check failed"
+msgstr "Die Prüfung ist fehlgeschlagen"
+
+#: package/contents/ui/main.qml
+msgid "Nothing unexpected is reachable"
+msgstr "Nichts Unerwartetes ist erreichbar"
+
+#: package/contents/ui/main.qml
+msgid "%1 thing needs attention"
+msgid_plural "%1 things need attention"
+msgstr[0] "%1 Punkt braucht Aufmerksamkeit"
+msgstr[1] "%1 Punkte brauchen Aufmerksamkeit"
+
+#: package/contents/ui/main.qml
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+#: package/contents/ui/main.qml
+msgid "Not checked yet"
+msgstr "Noch nicht geprüft"
+
+#: package/contents/ui/main.qml
+msgid "Checked just now"
+msgstr "Gerade geprüft"
+
+#: package/contents/ui/main.qml
+msgid "Checked %1 minute ago"
+msgid_plural "Checked %1 minutes ago"
+msgstr[0] "Vor %1 Minute geprüft"
+msgstr[1] "Vor %1 Minuten geprüft"
+
+#: package/contents/ui/main.qml
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network (%1)"
+msgstr "Aus dem Netzwerk sichtbar (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network"
+msgstr "Aus dem Netzwerk sichtbar"
+
+#: package/contents/ui/main.qml
+msgid "Mark as known"
+msgstr "Als bekannt markieren"
+
+#: package/contents/ui/main.qml
+msgid "Watch again"
+msgstr "Wieder überwachen"
+
+#: package/contents/ui/main.qml
+msgid "Nothing"
+msgstr "Nichts"
+
+#: package/contents/ui/main.qml
+msgid "Blocked (%1)"
+msgstr "Blockiert (%1)"
+
+#: package/contents/ui/main.qml
+msgid "This computer only (%1)"
+msgstr "Nur dieser Computer (%1)"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: %1 new, %2 known"
+msgstr "AppArmor: %1 neu, %2 bekannt"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: nothing new, %1 known"
+msgstr "AppArmor: nichts Neues, %1 bekannt"
+
+#: package/contents/ui/main.qml
+msgid "denied %1×, last on %2"
+msgstr "%1× verweigert, zuletzt am %2"
+
+#: package/contents/ui/main.qml
+msgid "Denials of the last 7 days"
+msgstr "Verweigerungen der letzten 7 Tage"

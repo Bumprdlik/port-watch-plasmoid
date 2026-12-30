@@ -1,0 +1,222 @@
+# Czech translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.portwatch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: package/contents/config/config.qml
+msgid "General"
+msgstr "Obecné"
+
+#: package/contents/ui/PortRow.qml
+msgid "Open in browser"
+msgstr "Otevřít v prohlížeči"
+
+#: package/contents/ui/PortRow.qml
+msgid "How to fix"
+msgstr "Jak opravit"
+
+#: package/contents/ui/PortRow.qml
+msgid "Run this in a terminal:"
+msgstr "Spusťte v terminálu:"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copied"
+msgstr "Zkopírováno"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Check every (minutes):"
+msgstr "Kontrolovat každých (minut):"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Notify when a port needs attention"
+msgstr "Upozornit, když je potřeba řešit nějaký port"
+
+#: package/contents/ui/main.qml
+msgid "no network connected"
+msgstr "žádná síť není připojená"
+
+#: package/contents/ui/main.qml
+msgid "ufw is off"
+msgstr "ufw je vypnutý"
+
+#: package/contents/ui/main.qml
+msgid "ufw does not cover IPv6"
+msgstr "ufw nehlídá IPv6"
+
+#: package/contents/ui/main.qml
+msgid "built-in ufw rule"
+msgstr "základní pravidlo ufw"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw (%1)"
+msgstr "povoleno v ufw (%1)"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw"
+msgstr "povoleno v ufw"
+
+#: package/contents/ui/main.qml
+msgid "%1, only from %2"
+msgstr "%1, jen z %2"
+
+#: package/contents/ui/main.qml
+msgid "denied in ufw"
+msgstr "zakázáno v ufw"
+
+#: package/contents/ui/main.qml
+msgid "blocked by ufw"
+msgstr "blokuje ufw"
+
+#: package/contents/ui/main.qml
+msgid "ufw lets everything in by default"
+msgstr "ufw ve výchozím stavu pouští dovnitř vše"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgstr "Docker obchází ufw a na %1 ho nic neblokuje"
+
+#: package/contents/ui/main.qml
+msgid "blocked by %1"
+msgstr "blokuje %1"
+
+#: package/contents/ui/main.qml
+msgid "Docker is running but does not answer, container names are missing"
+msgstr "Docker běží, ale neodpovídá, názvy kontejnerů chybí"
+
+#: package/contents/ui/main.qml
+msgid "One DOCKER-USER rule could not be read and is ignored"
+msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
+msgstr[0] "Jedno pravidlo DOCKER-USER nešlo přečíst a nebere se v úvahu"
+msgstr[1] "%1 pravidla DOCKER-USER nešla přečíst a neberou se v úvahu"
+msgstr[2] "%1 pravidel DOCKER-USER nešlo přečíst a neberou se v úvahu"
+
+#: package/contents/ui/main.qml
+msgid "The ufw firewall is off"
+msgstr "Firewall ufw je vypnutý"
+
+#: package/contents/ui/main.qml
+msgid "%1 temporary port"
+msgid_plural "%1 temporary ports"
+msgstr[0] "%1 dočasný port"
+msgstr[1] "%1 dočasné porty"
+msgstr[2] "%1 dočasných portů"
+
+#: package/contents/ui/main.qml
+msgid "%1 (marked as known)"
+msgstr "%1 (označeno jako známé)"
+
+#: package/contents/ui/main.qml
+msgid "porty did not run (~/.local/bin/porty)"
+msgstr "porty se nespustilo (~/.local/bin/porty)"
+
+#: package/contents/ui/main.qml
+msgid "new, %1"
+msgstr "nové, %1"
+
+#: package/contents/ui/main.qml
+msgid "Or, if the compose file is yours, publish the port only locally: %1"
+msgstr "Nebo, pokud je compose soubor váš, zveřejněte port jen lokálně: %1"
+
+#: package/contents/ui/main.qml
+msgid "A port is reachable from the network"
+msgid_plural "%1 ports are reachable from the network"
+msgstr[0] "Ze sítě je dostupný port"
+msgstr[1] "Ze sítě jsou dostupné %1 porty"
+msgstr[2] "Ze sítě je dostupných %1 portů"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch"
+msgstr "Port Watch"
+
+#: package/contents/ui/main.qml
+msgid "The check failed"
+msgstr "Kontrola se nezdařila"
+
+#: package/contents/ui/main.qml
+msgid "Nothing unexpected is reachable"
+msgstr "Nic nečekaného není dostupné"
+
+#: package/contents/ui/main.qml
+msgid "%1 thing needs attention"
+msgid_plural "%1 things need attention"
+msgstr[0] "%1 věc k řešení"
+msgstr[1] "%1 věci k řešení"
+msgstr[2] "%1 věcí k řešení"
+
+#: package/contents/ui/main.qml
+msgid "Checking…"
+msgstr "Kontroluji…"
+
+#: package/contents/ui/main.qml
+msgid "Not checked yet"
+msgstr "Zatím nezkontrolováno"
+
+#: package/contents/ui/main.qml
+msgid "Checked just now"
+msgstr "Zkontrolováno právě teď"
+
+#: package/contents/ui/main.qml
+msgid "Checked %1 minute ago"
+msgid_plural "Checked %1 minutes ago"
+msgstr[0] "Zkontrolováno před %1 minutou"
+msgstr[1] "Zkontrolováno před %1 minutami"
+msgstr[2] "Zkontrolováno před %1 minutami"
+
+#: package/contents/ui/main.qml
+msgid "Check now"
+msgstr "Zkontrolovat"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network (%1)"
+msgstr "Viditelné ze sítě (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network"
+msgstr "Viditelné ze sítě"
+
+#: package/contents/ui/main.qml
+msgid "Mark as known"
+msgstr "Označit jako známé"
+
+#: package/contents/ui/main.qml
+msgid "Watch again"
+msgstr "Znovu hlídat"
+
+#: package/contents/ui/main.qml
+msgid "Nothing"
+msgstr "Nic"
+
+#: package/contents/ui/main.qml
+msgid "Blocked (%1)"
+msgstr "Blokované (%1)"
+
+#: package/contents/ui/main.qml
+msgid "This computer only (%1)"
+msgstr "Jen tento počítač (%1)"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: %1 new, %2 known"
+msgstr "AppArmor: nové %1, známé %2"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: nothing new, %1 known"
+msgstr "AppArmor: nic nového, známé %1"
+
+#: package/contents/ui/main.qml
+msgid "denied %1×, last on %2"
+msgstr "zakázáno %1×, naposledy %2"
+
+#: package/contents/ui/main.qml
+msgid "Denials of the last 7 days"
+msgstr "Zákazy za posledních 7 dní"
