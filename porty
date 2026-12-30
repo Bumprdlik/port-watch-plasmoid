@@ -519,7 +519,9 @@ def mark(items, known):
     for it in items:
         it["zname"] = known is not None and it["id"] in known
         it["nove"] = known is not None and not it["zname"] and it["stav"] != "mistni"
-        it["resit"] = it["stav"] == "sit" and not it["zname"] and (it["nove"] or not it["zamerne"])
+        # zakladni pravidla ufw (DHCP, mDNS) ma kazdy system; port se tu objevuje a mizi sam
+        fresh = it["nove"] and it["duvod"]["kod"] != "ufw_base"
+        it["resit"] = it["stav"] == "sit" and not it["zname"] and (fresh or not it["zamerne"])
 
 
 # --- AppArmor --------------------------------------------------------------------
