@@ -29,8 +29,8 @@ Known items are kept in `~/.local/state/porty/zname.json`. AppArmor denials are 
 
 ## Translations
 
-English, Czech, Esperanto, French, German, Polish, Portuguese and Spanish. No native speaker has
-checked them yet, so corrections are welcome: edit the file of your language in `po/` and run
+English, Chinese (simplified), Czech, Esperanto, French, German, Japanese, Polish, Portuguese and Spanish.
+No native speaker has checked them yet, so corrections are welcome: edit the file of your language in `po/` and run
 `./build-translations.sh` (it needs gettext). The script also says how to start a new language.
 
 ## Install

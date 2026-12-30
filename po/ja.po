@@ -1,0 +1,212 @@
+# Japanese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.portwatch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: package/contents/config/config.qml
+msgid "General"
+msgstr "全般"
+
+#: package/contents/ui/PortRow.qml
+msgid "Open in browser"
+msgstr "ブラウザーで開く"
+
+#: package/contents/ui/PortRow.qml
+msgid "How to fix"
+msgstr "対処方法"
+
+#: package/contents/ui/PortRow.qml
+msgid "Run this in a terminal:"
+msgstr "端末で実行してください:"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copied"
+msgstr "コピーしました"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copy"
+msgstr "コピー"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Check every (minutes):"
+msgstr "確認の間隔 (分):"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Notify when a port needs attention"
+msgstr "対処が必要なポートがあるときに通知する"
+
+#: package/contents/ui/main.qml
+msgid "no network connected"
+msgstr "ネットワークに接続していません"
+
+#: package/contents/ui/main.qml
+msgid "ufw is off"
+msgstr "ufw が無効です"
+
+#: package/contents/ui/main.qml
+msgid "ufw does not cover IPv6"
+msgstr "ufw が IPv6 を対象にしていません"
+
+#: package/contents/ui/main.qml
+msgid "built-in ufw rule"
+msgstr "ufw の組み込みルール"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw (%1)"
+msgstr "ufw で許可 (%1)"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw"
+msgstr "ufw で許可"
+
+#: package/contents/ui/main.qml
+msgid "%1, only from %2"
+msgstr "%1、%2 からのみ"
+
+#: package/contents/ui/main.qml
+msgid "denied in ufw"
+msgstr "ufw で拒否"
+
+#: package/contents/ui/main.qml
+msgid "blocked by ufw"
+msgstr "ufw がブロック"
+
+#: package/contents/ui/main.qml
+msgid "ufw lets everything in by default"
+msgstr "ufw は既定ですべての着信を許可しています"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgstr "Docker が ufw を迂回し、%1 では何もブロックしていません"
+
+#: package/contents/ui/main.qml
+msgid "blocked by %1"
+msgstr "%1 がブロック"
+
+#: package/contents/ui/main.qml
+msgid "Docker is running but does not answer, container names are missing"
+msgstr "Docker は実行中ですが応答がなく、コンテナー名を取得できません"
+
+#: package/contents/ui/main.qml
+msgid "One DOCKER-USER rule could not be read and is ignored"
+msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
+msgstr[0] "DOCKER-USER のルール %1 件を読み取れないため無視しています"
+
+#: package/contents/ui/main.qml
+msgid "The ufw firewall is off"
+msgstr "ufw ファイアウォールが無効です"
+
+#: package/contents/ui/main.qml
+msgid "%1 temporary port"
+msgid_plural "%1 temporary ports"
+msgstr[0] "一時ポート %1 個"
+
+#: package/contents/ui/main.qml
+msgid "%1 (marked as known)"
+msgstr "%1 (既知に設定済み)"
+
+#: package/contents/ui/main.qml
+msgid "porty did not run (~/.local/bin/porty)"
+msgstr "porty を実行できませんでした (~/.local/bin/porty)"
+
+#: package/contents/ui/main.qml
+msgid "new, %1"
+msgstr "新規、%1"
+
+#: package/contents/ui/main.qml
+msgid "Or, if the compose file is yours, publish the port only locally: %1"
+msgstr "または、compose ファイルを自分で管理している場合は、ポートをローカルのみに公開してください: %1"
+
+#: package/contents/ui/main.qml
+msgid "A port is reachable from the network"
+msgid_plural "%1 ports are reachable from the network"
+msgstr[0] "%1 個のポートにネットワークからアクセスできます"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch"
+msgstr "Port Watch"
+
+#: package/contents/ui/main.qml
+msgid "The check failed"
+msgstr "確認に失敗しました"
+
+#: package/contents/ui/main.qml
+msgid "Nothing unexpected is reachable"
+msgstr "予期しない公開はありません"
+
+#: package/contents/ui/main.qml
+msgid "%1 thing needs attention"
+msgid_plural "%1 things need attention"
+msgstr[0] "対処が必要な項目: %1 件"
+
+#: package/contents/ui/main.qml
+msgid "Checking…"
+msgstr "確認中…"
+
+#: package/contents/ui/main.qml
+msgid "Not checked yet"
+msgstr "まだ確認していません"
+
+#: package/contents/ui/main.qml
+msgid "Checked just now"
+msgstr "たった今確認しました"
+
+#: package/contents/ui/main.qml
+msgid "Checked %1 minute ago"
+msgid_plural "Checked %1 minutes ago"
+msgstr[0] "%1 分前に確認しました"
+
+#: package/contents/ui/main.qml
+msgid "Check now"
+msgstr "今すぐ確認"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network (%1)"
+msgstr "ネットワークから見える (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network"
+msgstr "ネットワークから見える"
+
+#: package/contents/ui/main.qml
+msgid "Mark as known"
+msgstr "既知にする"
+
+#: package/contents/ui/main.qml
+msgid "Watch again"
+msgstr "再び監視する"
+
+#: package/contents/ui/main.qml
+msgid "Nothing"
+msgstr "なし"
+
+#: package/contents/ui/main.qml
+msgid "Blocked (%1)"
+msgstr "ブロック済み (%1)"
+
+#: package/contents/ui/main.qml
+msgid "This computer only (%1)"
+msgstr "このコンピューターのみ (%1)"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: %1 new, %2 known"
+msgstr "AppArmor: 新規 %1、既知 %2"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: nothing new, %1 known"
+msgstr "AppArmor: 新規なし、既知 %1"
+
+#: package/contents/ui/main.qml
+msgid "denied %1×, last on %2"
+msgstr "%1 回拒否、最終: %2"
+
+#: package/contents/ui/main.qml
+msgid "Denials of the last 7 days"
+msgstr "過去 7 日間の拒否"

@@ -1,0 +1,212 @@
+# Simplified Chinese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.portwatch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: package/contents/config/config.qml
+msgid "General"
+msgstr "常规"
+
+#: package/contents/ui/PortRow.qml
+msgid "Open in browser"
+msgstr "在浏览器中打开"
+
+#: package/contents/ui/PortRow.qml
+msgid "How to fix"
+msgstr "如何修复"
+
+#: package/contents/ui/PortRow.qml
+msgid "Run this in a terminal:"
+msgstr "在终端中运行："
+
+#: package/contents/ui/PortRow.qml
+msgid "Copied"
+msgstr "已复制"
+
+#: package/contents/ui/PortRow.qml
+msgid "Copy"
+msgstr "复制"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Check every (minutes):"
+msgstr "检查间隔（分钟）："
+
+#: package/contents/ui/configGeneral.qml
+msgid "Notify when a port needs attention"
+msgstr "有端口需要处理时通知"
+
+#: package/contents/ui/main.qml
+msgid "no network connected"
+msgstr "未连接网络"
+
+#: package/contents/ui/main.qml
+msgid "ufw is off"
+msgstr "ufw 已关闭"
+
+#: package/contents/ui/main.qml
+msgid "ufw does not cover IPv6"
+msgstr "ufw 未覆盖 IPv6"
+
+#: package/contents/ui/main.qml
+msgid "built-in ufw rule"
+msgstr "ufw 内置规则"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw (%1)"
+msgstr "ufw 已允许（%1）"
+
+#: package/contents/ui/main.qml
+msgid "allowed in ufw"
+msgstr "ufw 已允许"
+
+#: package/contents/ui/main.qml
+msgid "%1, only from %2"
+msgstr "%1，仅限来自 %2"
+
+#: package/contents/ui/main.qml
+msgid "denied in ufw"
+msgstr "ufw 已拒绝"
+
+#: package/contents/ui/main.qml
+msgid "blocked by ufw"
+msgstr "已被 ufw 阻止"
+
+#: package/contents/ui/main.qml
+msgid "ufw lets everything in by default"
+msgstr "ufw 默认允许所有传入连接"
+
+#: package/contents/ui/main.qml
+msgid "Docker bypasses ufw and nothing blocks it on %1"
+msgstr "Docker 绕过了 ufw，在 %1 上没有任何阻止"
+
+#: package/contents/ui/main.qml
+msgid "blocked by %1"
+msgstr "已被 %1 阻止"
+
+#: package/contents/ui/main.qml
+msgid "Docker is running but does not answer, container names are missing"
+msgstr "Docker 正在运行但没有响应，缺少容器名称"
+
+#: package/contents/ui/main.qml
+msgid "One DOCKER-USER rule could not be read and is ignored"
+msgid_plural "%1 DOCKER-USER rules could not be read and are ignored"
+msgstr[0] "%1 条 DOCKER-USER 规则无法读取，已忽略"
+
+#: package/contents/ui/main.qml
+msgid "The ufw firewall is off"
+msgstr "ufw 防火墙已关闭"
+
+#: package/contents/ui/main.qml
+msgid "%1 temporary port"
+msgid_plural "%1 temporary ports"
+msgstr[0] "%1 个临时端口"
+
+#: package/contents/ui/main.qml
+msgid "%1 (marked as known)"
+msgstr "%1（已标记为已知）"
+
+#: package/contents/ui/main.qml
+msgid "porty did not run (~/.local/bin/porty)"
+msgstr "porty 未能运行（~/.local/bin/porty）"
+
+#: package/contents/ui/main.qml
+msgid "new, %1"
+msgstr "新增，%1"
+
+#: package/contents/ui/main.qml
+msgid "Or, if the compose file is yours, publish the port only locally: %1"
+msgstr "或者，如果 compose 文件由您管理，可仅在本机发布该端口：%1"
+
+#: package/contents/ui/main.qml
+msgid "A port is reachable from the network"
+msgid_plural "%1 ports are reachable from the network"
+msgstr[0] "有 %1 个端口可从网络访问"
+
+#: package/contents/ui/main.qml
+msgid "Port Watch"
+msgstr "Port Watch"
+
+#: package/contents/ui/main.qml
+msgid "The check failed"
+msgstr "检查失败"
+
+#: package/contents/ui/main.qml
+msgid "Nothing unexpected is reachable"
+msgstr "没有意外暴露的端口"
+
+#: package/contents/ui/main.qml
+msgid "%1 thing needs attention"
+msgid_plural "%1 things need attention"
+msgstr[0] "%1 项需要处理"
+
+#: package/contents/ui/main.qml
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: package/contents/ui/main.qml
+msgid "Not checked yet"
+msgstr "尚未检查"
+
+#: package/contents/ui/main.qml
+msgid "Checked just now"
+msgstr "刚刚检查过"
+
+#: package/contents/ui/main.qml
+msgid "Checked %1 minute ago"
+msgid_plural "Checked %1 minutes ago"
+msgstr[0] "%1 分钟前检查过"
+
+#: package/contents/ui/main.qml
+msgid "Check now"
+msgstr "立即检查"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network (%1)"
+msgstr "可从网络访问（%1）"
+
+#: package/contents/ui/main.qml
+msgid "Visible from the network"
+msgstr "可从网络访问"
+
+#: package/contents/ui/main.qml
+msgid "Mark as known"
+msgstr "标记为已知"
+
+#: package/contents/ui/main.qml
+msgid "Watch again"
+msgstr "重新监视"
+
+#: package/contents/ui/main.qml
+msgid "Nothing"
+msgstr "无"
+
+#: package/contents/ui/main.qml
+msgid "Blocked (%1)"
+msgstr "已阻止（%1）"
+
+#: package/contents/ui/main.qml
+msgid "This computer only (%1)"
+msgstr "仅限本机（%1）"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: %1 new, %2 known"
+msgstr "AppArmor：新增 %1，已知 %2"
+
+#: package/contents/ui/main.qml
+msgid "AppArmor: nothing new, %1 known"
+msgstr "AppArmor：无新增，已知 %1"
+
+#: package/contents/ui/main.qml
+msgid "denied %1×, last on %2"
+msgstr "已拒绝 %1 次，最近一次：%2"
+
+#: package/contents/ui/main.qml
+msgid "Denials of the last 7 days"
+msgstr "最近 7 天的拒绝记录"
