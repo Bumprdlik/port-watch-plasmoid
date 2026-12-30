@@ -133,8 +133,28 @@ msgid "%1 (marked as known)"
 msgstr "%1 (既知に設定済み)"
 
 #: package/contents/ui/main.qml
+msgid "marked on %1"
+msgstr "%1 に設定"
+
+#: package/contents/ui/main.qml
+msgid "temporary ports"
+msgstr "一時ポート"
+
+#: package/contents/ui/main.qml
+msgid "%1, marked on %2"
+msgstr "%1、%2 に設定"
+
+#: package/contents/ui/main.qml
+msgid "not there now, marked on %1"
+msgstr "現在はありません、%1 に設定"
+
+#: package/contents/ui/main.qml
 msgid "The check did not return any result"
 msgstr "確認の結果が返されませんでした"
+
+#: package/contents/ui/main.qml
+msgid "more open than before, %1"
+msgstr "以前より開放されています、%1"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -218,6 +238,10 @@ msgstr "ブロック済み (%1)"
 #: package/contents/ui/main.qml
 msgid "This computer only (%1)"
 msgstr "このコンピューターのみ (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Marked as known (%1)"
+msgstr "既知に設定済み (%1)"
 
 #: package/contents/ui/main.qml
 msgid "AppArmor: %1 new, %2 known"

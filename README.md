@@ -21,7 +21,10 @@ Add it to a panel, or to the system tray: right-click the arrow of the tray → 
 
 - Click for details, middle click to check now. It checks every 2 minutes by itself (can be changed).
 - **How to fix** shows a command that closes the port and copies it. The widget never changes anything itself.
-- **Mark as known** stops reporting one item, **Watch again** takes it back.
+- **Mark as known** stops reporting one item. The section *Marked as known* lists all of them with the date, also
+  ports that are closed now and AppArmor denials, and **Watch again** takes one back.
+- A known port is reported again when another program opens it, or when it gets more open than it was, for example
+  when a rule for one address becomes a rule for everyone.
 - Each port that needs attention is announced once.
 
 The first check takes the current state as normal, except for unprotected ports. Those are reported right away.

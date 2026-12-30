@@ -137,8 +137,28 @@ msgid "%1 (marked as known)"
 msgstr "%1 (oznaczone jako znane)"
 
 #: package/contents/ui/main.qml
+msgid "marked on %1"
+msgstr "oznaczono %1"
+
+#: package/contents/ui/main.qml
+msgid "temporary ports"
+msgstr "porty tymczasowe"
+
+#: package/contents/ui/main.qml
+msgid "%1, marked on %2"
+msgstr "%1, oznaczono %2"
+
+#: package/contents/ui/main.qml
+msgid "not there now, marked on %1"
+msgstr "teraz nieobecne, oznaczono %1"
+
+#: package/contents/ui/main.qml
 msgid "The check did not return any result"
 msgstr "Sprawdzanie nie zwróciło żadnego wyniku"
+
+#: package/contents/ui/main.qml
+msgid "more open than before, %1"
+msgstr "bardziej otwarte niż wcześniej, %1"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -228,6 +248,10 @@ msgstr "Zablokowane (%1)"
 #: package/contents/ui/main.qml
 msgid "This computer only (%1)"
 msgstr "Tylko ten komputer (%1)"
+
+#: package/contents/ui/main.qml
+msgid "Marked as known (%1)"
+msgstr "Oznaczone jako znane (%1)"
 
 #: package/contents/ui/main.qml
 msgid "AppArmor: %1 new, %2 known"

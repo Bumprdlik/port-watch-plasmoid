@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rules of other systems, without touching this one: python3 tests/test_portwatch.py"""
-import importlib.util, os, sys, tempfile, unittest
+import importlib.util, json, os, pathlib, sys, tempfile, threading, unittest
 from unittest import mock
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("portwatch", os.path.join(os.path.dirname(__file__), "../package/contents/code/portwatch.py"))
@@ -139,6 +139,66 @@ class DockerUser(unittest.TestCase):
         cmd = pw.fix_docker("tcp", 8080, ["enp1s0", "ppp0"], [])
         rules, unknown = pw.parse_docker_user("\n".join(l for l in cmd.split("'") if l.startswith("ExecStart")), "x")
         self.assertEqual((len(rules), unknown), (4, 0)); self.assertEqual(pw.fix_docker("tcp", 1, ["a';x"], []), "")
+
+
+class Known(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        p = mock.patch.object(pw, "STATE", pathlib.Path(tmp.name) / "known.json"); p.start(); self.addCleanup(p.stop)
+
+    def port(self, code="allowed", intended=True, port=22, state="network", temporary=False, **param):
+        return {"id": f"tcp|{'dyn' if temporary else port}|x|{state}", "proto": "tcp", "port": port, "owner": "x", "state": state,
+                "temporary": temporary, "intended": intended, "reason": pw.why(code, **param)}
+
+    def after(self, before, now, marked=True):
+        """Port became known as `before`; how is it reported as `now`?"""
+        known = {before["id"]: pw.entry(before["id"], [before], marked)}
+        pw.mark([now], known)
+        return now["attention"], now["changed"], len(pw.marked_items(known, [now]))
+
+    def test_reported_again_when_more_open(self):
+        lan, open_, docker = dict(src="192.168.1.0/24"), {}, dict(code="docker_open", intended=False, iface="eth0")
+        P = self.port
+        self.assertEqual(self.after(P(**lan), P(**lan)), (False, False, 1))
+        self.assertEqual(self.after(P(**lan), P()), (True, True, 0))
+        self.assertEqual(self.after(P(**lan), P(src="10.0.0.0/8")), (True, True, 0))
+        self.assertEqual(self.after(P(**lan), P(src="192.168.1.7")), (False, False, 1), "narrower")
+        self.assertEqual(self.after(P(), P(**docker)), (True, True, 0))
+        self.assertEqual(self.after(P(**docker), P()), (False, False, 1), "better")
+        self.assertEqual(self.after(P(), P("fw_off", False, fw="ufw")), (False, False, 1), "one warning for all")
+
+    def test_not_marked_by_the_user(self):
+        self.assertEqual(self.after(self.port(), self.port(), marked=False), (False, False, 0))
+
+    def test_temporary_ports_share_an_id(self):
+        a, b = self.port(port=40000, temporary=True), self.port(port=40001, temporary=True, src="10.0.0.0/8")
+        known = {a["id"]: pw.entry(a["id"], [b, a], True)}
+        pw.mark([a, b], known)
+        self.assertEqual((a["attention"], b["attention"]), (False, False))
+
+    def test_marked_but_gone(self):
+        known = {"tcp|80|a|b|network": {"marked": "2026-12-30T12:00"}, "apparmor|p|open|/x|y": {"marked": "2026-12-30T13:00"}, "udp|1|z|local": {}}
+        denial, port = pw.marked_items(known, [])
+        self.assertEqual((denial["kind"], denial["profile"], denial["operation"], denial["target"]), ("apparmor", "p", "open", "/x|y"))
+        self.assertEqual((port["port"], port["owner"], port["present"], port["reason"]), ("80", "a|b", False, None))
+
+    def test_first_version_of_the_file(self):
+        p = self.port()
+        pw.STATE.write_text(json.dumps([p["id"], "tcp|1|gone|network"]))
+        known = pw.load_known()
+        self.assertEqual(self.after(p, p, marked=False)[0], False)
+        self.assertEqual(pw.complete(known, [p]), {p["id"]: {"exposure": [1, ""]}, "tcp|1|gone|network": {}})
+        self.assertIsNone(pw.complete(pw.complete(known, [p]), [p]))
+        for bad in ("5", "{", '{"a": 1}'):
+            pw.STATE.write_text(bad)
+            with mock.patch("sys.stderr"): self.assertIsNone(pw.load_known())
+
+    def test_quick_clicks(self):
+        def click(n): pw.update_known(lambda known: {**(known or {}), str(n): {}})
+        threads = [threading.Thread(target=click, args=(n,)) for n in range(30)]
+        for t in threads: t.start()
+        for t in threads: t.join()
+        self.assertEqual(len(pw.load_known()), 30)
 
 
 if __name__ == "__main__":

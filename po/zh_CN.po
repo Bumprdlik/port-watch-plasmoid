@@ -133,8 +133,28 @@ msgid "%1 (marked as known)"
 msgstr "%1（已标记为已知）"
 
 #: package/contents/ui/main.qml
+msgid "marked on %1"
+msgstr "标记于 %1"
+
+#: package/contents/ui/main.qml
+msgid "temporary ports"
+msgstr "临时端口"
+
+#: package/contents/ui/main.qml
+msgid "%1, marked on %2"
+msgstr "%1，标记于 %2"
+
+#: package/contents/ui/main.qml
+msgid "not there now, marked on %1"
+msgstr "当前不存在，标记于 %1"
+
+#: package/contents/ui/main.qml
 msgid "The check did not return any result"
 msgstr "检查未返回任何结果"
+
+#: package/contents/ui/main.qml
+msgid "more open than before, %1"
+msgstr "比之前更开放，%1"
 
 #: package/contents/ui/main.qml
 msgid "new, %1"
@@ -218,6 +238,10 @@ msgstr "已阻止（%1）"
 #: package/contents/ui/main.qml
 msgid "This computer only (%1)"
 msgstr "仅限本机（%1）"
+
+#: package/contents/ui/main.qml
+msgid "Marked as known (%1)"
+msgstr "已标记为已知（%1）"
 
 #: package/contents/ui/main.qml
 msgid "AppArmor: %1 new, %2 known"

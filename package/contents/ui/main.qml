@@ -33,6 +33,7 @@ PlasmoidItem {
     property var localPorts: []
     property var denials: []
     property int knownDenials: 0
+    property var marked: []                // {id, title, detail} what the user marked as known
     property bool hasAppArmor: false
     property var warnings: []             // {text, command}
     property var notes: []                // texts that need no action
@@ -101,9 +102,8 @@ PlasmoidItem {
     function group(list) {
         const groups = {}, order = []
         for (const it of list) {
-            const exposed = it.state === "network" && !it.intended
-            const key = [it.owner, JSON.stringify(it.reason), it.temporary, exposed ? it.id : ""].join("|")
-            if (!groups[key]) { groups[key] = { first: it, exposed: exposed, ports: {} }; order.push(key) }
+            const key = [it.owner, JSON.stringify(it.reason), it.temporary, it.marked ? it.id : ""].join("|")
+            if (!groups[key]) { groups[key] = { first: it, ports: {} }; order.push(key) }
             const ports = groups[key].ports
             if (!ports[it.port]) ports[it.port] = []
             ports[it.port].push(it.proto)
@@ -121,10 +121,22 @@ PlasmoidItem {
                 : Object.keys(byProto).map(p => byProto[p].join(", ") + " " + p).join(", ")
             const why = reason(g.first.reason)
             return { title: ports + " · " + g.first.owner,
-                     detail: g.exposed ? i18n("%1 (marked as known)", why) : why,
-                     kind: g.exposed ? "known" : g.first.state === "network" ? "ok" : "plain",
-                     id: g.exposed ? g.first.id : "" }
+                     detail: g.first.marked ? i18n("%1 (marked as known)", why) : why,
+                     kind: g.first.state !== "network" ? "plain" : g.first.intended ? "ok" : "known",
+                     id: g.first.marked ? g.first.id : "" }
         })
+    }
+
+    // Everything the user marked as known, also ports that are closed now and AppArmor denials
+    function markedRow(m) {
+        const date = new Date(m.marked).toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+        if (m.kind === "apparmor")
+            return { id: m.id, title: "AppArmor · " + m.profile + " · " + m.operation + " " + m.target,
+                     detail: i18n("marked on %1", date) }
+        return { id: m.id,
+                 title: (m.port === "dyn" ? i18n("temporary ports") : m.port) + " " + m.proto + " · " + m.owner,
+                 detail: m.present ? i18n("%1, marked on %2", reason(m.reason), date)
+                                   : i18n("not there now, marked on %1", date) }
     }
 
     function read(text, stderr) {
@@ -137,7 +149,10 @@ PlasmoidItem {
         const list = d.ports.filter(it => it.attention).map(it => ({
             id: it.id, url: webUrl(it),
             title: it.port + " " + it.proto + " · " + it.owner,
-            detail: it.intended ? i18n("new, %1", reason(it.reason)) : reason(it.reason),
+            // Reported once more when a known port gets more open
+            notice: it.changed ? it.id + "|" + it.exposure.join("|") : it.id,
+            detail: it.changed ? i18n("more open than before, %1", reason(it.reason))
+                  : it.intended ? i18n("new, %1", reason(it.reason)) : reason(it.reason),
             command: it.fix.command,
             hint: it.fix.compose
                 ? i18n("Or, if the compose file is yours, publish the port only locally: %1", it.fix.compose) : ""
@@ -150,6 +165,7 @@ PlasmoidItem {
         hasAppArmor = d.apparmor !== null
         denials = hasAppArmor ? d.apparmor.new : []
         knownDenials = hasAppArmor ? d.apparmor.known : 0
+        marked = d.marked.map(markedRow)
         warnings = d.warnings.map(w => ({ text: warning(w), command: w.fix }))
         notes = d.notes.map(reason)
         firewallOff = d.protected ? "" : warnings[0].text
@@ -164,9 +180,9 @@ PlasmoidItem {
         if (!Plasmoid.configuration.notify) return
         let done
         try { done = JSON.parse(Plasmoid.configuration.announced) } catch (e) { done = [] }
-        const fresh = attention.filter(a => done.indexOf(a.id) < 0)
+        const fresh = attention.filter(a => done.indexOf(a.notice) < 0)
         if (fresh.length === 0) return
-        Plasmoid.configuration.announced = JSON.stringify(done.concat(fresh.map(a => a.id)).slice(-200))
+        Plasmoid.configuration.announced = JSON.stringify(done.concat(fresh.map(a => a.notice)).slice(-200))
         const plain = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
         note.title = i18np("A port is reachable from the network", "%1 ports are reachable from the network", fresh.length)
         note.text = fresh.slice(0, 5).map(a => plain(a.title + ": " + a.detail)).join("<br/>")
@@ -413,6 +429,20 @@ PlasmoidItem {
                             required property var modelData
                             title: modelData.title
                             detail: modelData.detail
+                        }
+                    }
+                }
+                Section {
+                    visible: root.marked.length > 0 && !root.unsure
+                    title: i18n("Marked as known (%1)", root.marked.length)
+                    Repeater {
+                        model: root.marked
+                        PortRow {
+                            required property var modelData
+                            title: modelData.title
+                            detail: modelData.detail
+                            action: i18n("Watch again")
+                            onTriggered: root.setKnown(modelData.id, false)
                         }
                     }
                 }

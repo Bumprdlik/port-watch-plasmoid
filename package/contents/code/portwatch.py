@@ -6,7 +6,7 @@
   portwatch --json        the same for the widget and for scripts
   portwatch --init        with --json: if nothing is saved yet, save everything that needs no attention
   portwatch --save        add the whole current state to the known items
-  portwatch --known ID    add one item to the known ones (ids are in --json); can be repeated
+  portwatch --known ID    mark one item as known (ids are in --json); can be repeated
   portwatch --forget ID   the opposite: report the item again
   portwatch --live        read the rules of Docker from the kernel (asks for sudo)
 
@@ -15,11 +15,14 @@ units that fill DOCKER-USER), not from the kernel. What it does not understand c
 rather a false alarm than false calm.
 
 Known items:        ~/.local/state/portwatch/known.json (delete it to start again)
+                    A known port is reported again when it gets more open than it was.
 Ignored denials:    ~/.config/portwatch/apparmor-ignore, one regular expression per line,
                     matched against "profile|operation|target"
 Exit code:          0 = fine, 1 = something needs attention, 2 = error
 """
 import argparse
+import datetime
+import fcntl
 import glob
 import ipaddress
 import itertools
@@ -118,6 +121,12 @@ def port_in(port, spec):
 def iface_in(iface, spec):
     """Interface as iptables sees it: None = all, 'ppp+' = everything that starts with ppp."""
     return spec is None or spec == iface or (spec.endswith("+") and iface.startswith(spec[:-1]))
+
+
+def exposure(reason, intended):
+    """How open a reachable port is: (0, source) = only from there, (1, "") = allowed, (2, "") = unprotected"""
+    src = reason["param"].get("src", "")
+    return (2, "") if not intended else (0, src) if src else (1, "")
 
 
 # --- network -------------------------------------------------------------------
@@ -603,7 +612,7 @@ def collect(live=False):
         if bare:
             verdicts.append((True, why("docker_open", iface=", ".join(bare), ifaces=bare), False))
         # the worst interface decides: reachable and not intended > reachable > blocked
-        reachable, reason, intended = max(verdicts, key=lambda v: (v[0], not v[2]))
+        reachable, reason, intended = max(verdicts, key=lambda v: (v[0], exposure(v[1], v[2])))
         return dict(res, state="network" if reachable else "blocked", reason=reason, intended=intended)
 
     for proto, port, fam, addr, extra in listeners():
@@ -615,7 +624,7 @@ def collect(live=False):
 
     # IPv4 and IPv6 and repeated sockets become one item, the worst result counts
     rank = {"local": 0, "blocked": 1, "network": 2}
-    score = lambda it: (rank[it["state"]], not it["intended"])
+    score = lambda it: (rank[it["state"]], exposure(it["reason"], it["intended"]))
     merged = {}
     for it in sorted(items, key=lambda x: (x["port"], x["proto"])):
         key = (it["proto"], it["port"], it["owner"])
@@ -633,37 +642,112 @@ def collect(live=False):
 
 # --- known items -----------------------------------------------------------------------
 
+# {id: {"exposure": [level, source], "marked": time}}; "marked" is only there when the user did it,
+# the rest was taken as normal at the first start
+
+# Without a readable firewall every port looks open, which says nothing about the port itself
+NO_RULES = ("fw_none", "fw_off", "fw_unreadable", "fw_unknown")
+
+
 def load_known():
     saved = read(STATE)
     if saved is None:
         return None
     try:
-        return set(json.loads(saved))
-    except (ValueError, TypeError):
-        print(f"portwatch: {STATE} is damaged, ignoring it", file=sys.stderr)
-        return None
+        known = json.loads(saved)
+        if isinstance(known, list):         # the first version saved only the ids
+            return {i: {} for i in known}
+        if all(isinstance(v, dict) for v in known.values()):
+            return known
+    except (ValueError, TypeError, AttributeError):
+        pass
+    print(f"portwatch: {STATE} is damaged, ignoring it", file=sys.stderr)
+    return None
 
 
-def save_known(ids):
+def update_known(change):
+    """change(known) returns the new items or None = keep. Locked: two quick clicks run at the same time."""
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = STATE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(sorted(ids), indent=1, ensure_ascii=False))
-    tmp.replace(STATE)
+    with open(STATE.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        known = change(load_known())
+        if known is not None:
+            tmp = STATE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(known, indent=1, ensure_ascii=False, sort_keys=True))
+            tmp.replace(STATE)
+
+
+def entry(id, items, marked=False):
+    e = {}
+    # temporary ports of one program share an id, the most open one counts
+    levels = [exposure(i["reason"], i["intended"]) for i in items
+              if i["id"] == id and i["state"] == "network" and i["reason"]["code"] not in NO_RULES]
+    if levels:
+        e["exposure"] = list(max(levels))
+    if marked:
+        e["marked"] = datetime.datetime.now().isoformat(timespec="minutes")
+    return e
+
+
+def wider(now, saved):
+    """Can more computers reach the port than when it became known?"""
+    if now[0] or saved[0]:
+        return now[0] > saved[0]
+    try:
+        return not ipaddress.ip_network(now[1], strict=False).subnet_of(ipaddress.ip_network(saved[1], strict=False))
+    except (ValueError, TypeError):
+        return now[1] != saved[1]
 
 
 def mark(items, known):
     for it in items:
-        it["known"] = known is not None and it["id"] in known
-        it["new"] = known is not None and not it["known"] and it["state"] != "local"
+        e = (known or {}).get(it["id"])
+        it["exposure"] = list(exposure(it["reason"], it["intended"]))
+        it["changed"] = bool(e and e.get("exposure") and it["state"] == "network" and it["reason"]["code"] not in NO_RULES
+                             and wider(it["exposure"], e["exposure"]))
+        it["known"] = e is not None and not it["changed"]
+        it["marked"] = it["known"] and "marked" in e
+        it["new"] = known is not None and e is None and it["state"] != "local"
         # every system has the built-in ufw rules (DHCP, mDNS); such ports come and go by themselves
         fresh = it["new"] and it["reason"]["code"] not in ("ufw_base", "fw_unreadable", "fw_unknown")
-        it["attention"] = it["state"] == "network" and not it["known"] and (fresh or not it["intended"])
+        it["attention"] = it["state"] == "network" and not it["known"] and (it["changed"] or fresh or not it["intended"])
 
 
 def baseline(items, denials):
     """First start: everything that needs no attention now, and the denials so far."""
     mark(items, None)
-    return {i["id"] for i in items if not i["attention"]} | {d["id"] for d in (denials or {}).get("new", [])}
+    ids = [i["id"] for i in items if not i["attention"]] + [d["id"] for d in (denials or {}).get("new", [])]
+    return {i: entry(i, items) for i in ids}
+
+
+def complete(known, items):
+    """Adds what the first version did not save or what was not known without a firewall; None = nothing to add"""
+    added = {}
+    for it in items:
+        e = known.get(it["id"])
+        if e is not None and "exposure" not in e and it["id"] not in added:
+            more = entry(it["id"], items)
+            if more:
+                added[it["id"]] = {**e, **more}
+    return {**known, **added} if added else None
+
+
+def marked_items(known, items):
+    """What the user marked as known, also when it is not there now. Reported ones are left out."""
+    now, out = {i["id"]: i for i in items}, []
+    for id, e in (known or {}).items():
+        if "marked" not in e or any(i["id"] == id and i["changed"] for i in items):
+            continue
+        res = {"id": id, "marked": e["marked"], "present": id in now}
+        if id.startswith("apparmor|"):
+            _, profile, operation, target = (id.split("|", 3) + ["", "", ""])[:4]
+            res.update(kind="apparmor", profile=profile, operation=operation, target=target)
+        else:
+            proto, port, rest = (id.split("|", 2) + ["", ""])[:3]
+            res.update(kind="port", proto=proto, port=port, owner=rest.rpartition("|")[0],
+                       reason=now[id]["reason"] if id in now else None)
+        out.append(res)
+    return sorted(out, key=lambda m: m["marked"], reverse=True)
 
 
 # --- AppArmor ----------------------------------------------------------------------------
@@ -713,15 +797,16 @@ def show(d, has_known):
         rows = {}
         for it in d["ports"]:
             if it["state"] == state:
-                k = (it["proto"], it["owner"], text(it["reason"]), it["attention"], it["new"], it["temporary"])
+                label = "CHANGED" if it["changed"] else "NEW" if it["new"] else "marked as known" if it["marked"] else ""
+                k = (it["proto"], it["owner"], text(it["reason"]), it["attention"], label, it["temporary"])
                 rows.setdefault(k, []).append(it["port"])
         print(c("1", title))
         if not rows:
             print("    none")
-        for (proto, who, reason, attention, new, temporary), ports in sorted(rows.items(), key=lambda r: not r[0][3]):
+        for (proto, who, reason, attention, label, temporary), ports in sorted(rows.items(), key=lambda r: not r[0][3]):
             p = f"{len(ports)}x temporary" if temporary and len(ports) > 1 else ", ".join(map(str, ports))
             sign = bad if attention else c("32", " ok") if state == "network" else "   "
-            print(f"{sign} {proto} {p:<14} {who:<22} {c('2', reason)}{c('1;36', '  NEW') if new else ''}")
+            print(f"{sign} {proto} {p:<14} {who:<22} {c('2', reason)}{c('1;36', '  ' + label) if label else ''}")
         print()
 
     section(f"REACHABLE FROM THE NETWORK ({', '.join(d['interfaces']) or 'no network'})", "network")
@@ -735,6 +820,10 @@ def show(d, has_known):
             print(f"{bad} {g['count']}x {g['profile']}: {g['operation']} {g['target']}  {c('2', g['last'])}")
         if len(aa["new"]) > 10:
             print(f"    … and {len(aa['new']) - 10} more")
+    if d["marked"]:
+        print(c("1", "\nMARKED AS KNOWN") + c("2", "  (portwatch --forget ID reports it again)"))
+        for m in d["marked"]:
+            print(f"    '{m['id']}'  {c('2', m['marked'][:10] + ('' if m['present'] or m['kind'] == 'apparmor' else ', not there now'))}")
     for w in d["warnings"]:
         print(f"\n{bad} {c('1;33', text(w))}" + (f"\n    {w['fix']}" if w["fix"] else ""))
     for n in d["notes"]:
@@ -753,37 +842,50 @@ def main():
     ap.add_argument("--live", action="store_true", help="read the rules of Docker from the kernel through sudo")
     a = ap.parse_args()
 
-    known = load_known()
     if a.forget:
-        if known is None or not set(a.forget) <= known:
-            fail("there is no such id among the known items")
-        save_known(known - set(a.forget))
+        def forget(known):
+            if known is None or not set(a.forget) <= set(known):
+                fail("there is no such id among the known items")
+            return {i: e for i, e in known.items() if i not in a.forget}
+        update_known(forget)
         return 0
 
     d = collect(a.live)
     items = d["ports"]
     if a.save:
-        mark(items, known)
-        save_known((known or set()) | {i["id"] for i in items})
+        def save(known):
+            mark(items, known)
+            return {**(known or {}), **{i["id"]: entry(i["id"], items, marked=i["attention"]) for i in items if not i["known"]}}
+        update_known(save)
         print(f"Saved: {STATE}")
         for it in items:
             if it["state"] == "network" and not it["intended"]:
                 print(f" ! This includes an unprotected port: {it['proto']} {it['port']} ({it['owner']})")
         return 0
     if a.known:
-        denials = apparmor(known)
-        wrong = set(a.known) - {i["id"] for i in items} - {g["id"] for g in (denials or {}).get("new", [])}
-        if wrong:
-            fail(f"unknown id: {', '.join(sorted(wrong))}")
-        save_known((baseline(items, None) if known is None else known) | set(a.known))
+        def add(known):
+            denials = apparmor(known)
+            wrong = set(a.known) - {i["id"] for i in items} - {g["id"] for g in (denials or {}).get("new", [])}
+            if wrong - set(known or ()):        # a second click on the same item is fine
+                fail(f"unknown id: {', '.join(sorted(wrong))}")
+            return {**(baseline(items, None) if known is None else known),
+                    **{i: entry(i, items, marked=True) for i in a.known if i not in wrong}}
+        update_known(add)
         return 0
-    # Without readable rules nobody knows what is normal, so nothing is saved
-    if a.init and known is None and not STATE.exists() and not d["warnings"]:
-        known = baseline(items, apparmor(None))
-        save_known(known)
+    known = load_known()
+    if a.init:
+        # Without readable rules nobody knows what is normal, so nothing is saved
+        if known is None and not STATE.exists() and not d["warnings"]:
+            denials = apparmor(None)
+            update_known(lambda now: baseline(items, denials) if now is None else None)
+            known = load_known()
+        elif known is not None and complete(known, items):
+            update_known(lambda now: complete(now or {}, items))
+            known = load_known()
 
     mark(items, known)
     d["apparmor"] = apparmor(known)
+    d["marked"] = marked_items(known, items)
     attention = any(i["attention"] for i in items) or bool((d["apparmor"] or {}).get("new")) or bool(d["warnings"])
     d["state"] = "critical" if not d["protected"] else "warning" if attention else "ok"
     if a.json:
