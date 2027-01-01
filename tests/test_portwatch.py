@@ -176,6 +176,26 @@ class Known(unittest.TestCase):
         pw.mark([a, b], known)
         self.assertEqual((a["attention"], b["attention"]), (False, False))
 
+    def test_another_port_of_the_same_rule(self):
+        def second(known_port=True, **change):
+            main = self.port(port=1716, fw="ufw", name="KDE Connect")
+            param = {"fw": "ufw", "name": "KDE Connect", **change.pop("param", {})}
+            other = {**self.port(port=1739, **{k: v for k, v in param.items() if v}), **change}
+            known = {main["id"]: pw.entry(main["id"], [main])} if known_port else {}
+            pw.mark([other, main], known)
+            return other["attention"]
+        self.assertFalse(second())
+        self.assertTrue(second(known_port=False), "the first port is not known")
+        self.assertTrue(second(owner="nc"), "another program")
+        self.assertTrue(second(proto="udp"))
+        self.assertTrue(second(param={"name": "Other"}), "another rule")
+        self.assertTrue(second(param={"name": None}), "rule without a name")
+        self.assertTrue(second(param={"src": "10.0.0.0/8"}))
+        self.assertTrue(second(reason=pw.why("default_allow", fw="ufw"), intended=False), "outside of the rule")
+        ports = [{**self.port(port=p, fw="ufw", name="KDE Connect"), "owner": "?"} for p in (1716, 1739)]
+        pw.mark(ports, {ports[0]["id"]: {}})
+        self.assertTrue(ports[1]["attention"], "unknown program")
+
     def test_marked_but_gone(self):
         known = {"tcp|80|a|b|network": {"marked": "2026-12-30T12:00"}, "apparmor|p|open|/x|y": {"marked": "2026-12-30T13:00"}, "udp|1|z|local": {}}
         denial, port = pw.marked_items(known, [])

@@ -25,6 +25,8 @@ Add it to a panel, or to the system tray: right-click the arrow of the tray → 
   ports that are closed now and AppArmor denials, and **Watch again** takes one back.
 - A known port is reported again when another program opens it, or when it gets more open than it was, for example
   when a rule for one address becomes a rule for everyone.
+- Another port of the same program is not reported when the same named firewall rule lets it in as a known port that
+  is open. KDE Connect, for example, opens a port of its range for every transfer.
 - Each port that needs attention is announced once.
 
 The first check takes the current state as normal, except for unprotected ports. Those are reported right away.

@@ -16,6 +16,7 @@ rather a false alarm than false calm.
 
 Known items:        ~/.local/state/portwatch/known.json (delete it to start again)
                     A known port is reported again when it gets more open than it was.
+                    Another port of the same program, let in by the same named rule, is not reported.
 Ignored denials:    ~/.config/portwatch/apparmor-ignore, one regular expression per line,
                     matched against "profile|operation|target"
 Exit code:          0 = fine, 1 = something needs attention, 2 = error
@@ -699,6 +700,14 @@ def wider(now, saved):
         return now[1] != saved[1]
 
 
+def rule_of(it):
+    """Program + named firewall rule that lets it in, None = no such rule or unknown program"""
+    reason = it["reason"]
+    if it["state"] != "network" or it["owner"] == "?" or reason["code"] != "allowed" or not reason["param"].get("name"):
+        return None
+    return it["proto"], it["owner"], reason
+
+
 def mark(items, known):
     for it in items:
         e = (known or {}).get(it["id"])
@@ -707,7 +716,13 @@ def mark(items, known):
                              and wider(it["exposure"], e["exposure"]))
         it["known"] = e is not None and not it["changed"]
         it["marked"] = it["known"] and "marked" in e
-        it["new"] = known is not None and e is None and it["state"] != "local"
+    # KDE Connect opens another port of its range for every transfer: nothing new, if the same program
+    # already has a known port open through the same named rule
+    rules = [rule_of(it) for it in items if it["known"]]
+    for it in items:
+        e = (known or {}).get(it["id"])
+        it["related"] = e is None and rule_of(it) is not None and rule_of(it) in rules
+        it["new"] = known is not None and e is None and not it["related"] and it["state"] != "local"
         # every system has the built-in ufw rules (DHCP, mDNS); such ports come and go by themselves
         fresh = it["new"] and it["reason"]["code"] not in ("ufw_base", "fw_unreadable", "fw_unknown")
         it["attention"] = it["state"] == "network" and not it["known"] and (it["changed"] or fresh or not it["intended"])
